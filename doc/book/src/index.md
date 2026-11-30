@@ -1,43 +1,37 @@
-# The Cargo Book
+# 카고 책
 
-![Cargo Logo](images/Cargo-Logo-Small.png)
+![카고 로고](images/Cargo-Logo-Small.png)
 
-Cargo is the [Rust] [*package manager*][def-package-manager]. Cargo downloads your Rust [package][def-package]'s
-dependencies, compiles your packages, makes distributable packages, and uploads them to
-[crates.io], the Rust community’s [*package registry*][def-package-registry]. You can contribute
-to this book on [GitHub].
+카고<sup>(cargo)</sup>는 러스트의 [*패키지 매니저*][def-package-manager]입니다. 카고는 러스트 [패키지][def-package]의 종속성을 다운로드하고, 패키지를 컴파일하고, 배포 가능한 패키지를 생성하고, [crates.io]에 업로드합니다. crates.io는 러스트 커뮤니티의 [*패키지 레지스트리<sup>(registry)</sup>*][def-package-registry]입니다. GitHub를 통해 이 책에 기여할 수 있습니다.
 
-## Sections
+## 장 소개
 
-**[Getting Started](getting-started/index.md)**
+**[시작하기](getting-started/index.md)**
 
-To get started with Cargo, install Cargo (and Rust) and set up your first
-[*crate*][def-crate].
+카고를 사용을 시작하고자 카고(와 러스트)를 설치하고 여러분의 첫 [*크레이트<sup>(crate)</sup>*][def-crate]를 구성합니다.
 
-**[Cargo Guide](guide/index.md)**
+**[카고 가이드](guide/index.md)**
 
-The guide will give you all you need to know about how to use Cargo to develop
-Rust packages.
+이 장에서는 러스트 패키지를 개발하기 위해 알아야 하는 카고 사용법의 모든 것들을 알아봅니다.
 
-**[Cargo Reference](reference/index.md)**
+**[카고 레퍼런스](reference/index.md)**
 
-The reference covers the details of various areas of Cargo.
+이 장의 레퍼런스는 카고의 여러 영역을 심도 있게 다룹니다.
 
-**[Cargo Commands](commands/index.md)**
+**[카고 명령어](commands/index.md)**
 
-The commands will let you interact with Cargo using its command-line interface.
+명령어를 통해 CLI에서 카고의 기능을 사용할 수 있게 됩니다.
 
-**[Frequently Asked Questions](faq.md)**
+**[자주 묻는 질문](faq.md)**
 
-**Appendices:**
-* [Glossary](appendix/glossary.md)
-* [Git Authentication](appendix/git-authentication.md)
+**부록:**
+* [용어집](appendix/glossary.md)
+* [Git 인증](appendix/git-authentication.md)
 
-**Other Documentation:**
-* [Changelog](CHANGELOG.md)
-  --- Detailed notes about changes in Cargo in each release.
-* [Rust documentation website](https://doc.rust-lang.org/) --- Links to official
-  Rust documentation and tools.
+**기타 문서:**
+* [변경 이력<sup>Changelog</sup>](CHANGELOG.md)
+  --- 카고의 각 릴리즈에 대한 상세한 변경 사항.
+* [러스트 문서 웹사이트](https://doc.rust-lang.org/) --- 공식 러스트 문서 및 도구 링크.
 
 [def-crate]:            ./appendix/glossary.md#crate            '"crate" (glossary entry)'
 [def-package]:          ./appendix/glossary.md#package          '"package" (glossary entry)'
