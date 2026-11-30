@@ -29,7 +29,7 @@
 * [Git 인증](appendix/git-authentication.md)
 
 **기타 문서:**
-* [변경 이력<sup>Changelog</sup>](CHANGELOG.md)
+* [변경 이력<sup>(changelog)</sup>](CHANGELOG.md)
   --- 카고의 각 릴리즈에 대한 상세한 변경 사항.
 * [러스트 문서 웹사이트](https://doc.rust-lang.org/) --- 공식 러스트 문서 및 도구 링크.
 
