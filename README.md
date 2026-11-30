@@ -1,126 +1,115 @@
-# Cargo
+# 카고
 
-Cargo downloads your Rust project’s dependencies and compiles your project.
+카고<sup>(Cargo)</sup>는 러스트 프로젝트의 종속성을 다운로드하고 프로젝트에 다운로드하는 역할을 담당합니다.
 
-**To start using Cargo**, learn more at [The Cargo Book].
+**카고 시작해 보기**, [카고 책]에서 더 알아보세요.
 
-**To start developing Cargo itself**, read the [Cargo Contributor Guide].
+**카고 자체를 개발해 보기**, [카고 기여자 가이드]를 읽어 보세요.
 
-[The Cargo Book]: https://doc.rust-lang.org/cargo/
-[Cargo Contributor Guide]: https://rust-lang.github.io/cargo/contrib/
+[카고 책]: https://doc.rust-lang.org/cargo/
+[카고 기여자 가이드]: https://rust-lang.github.io/cargo/contrib/
 
-> The Cargo binary distributed through with Rust is maintained by the Cargo
-> team for use by the wider ecosystem.
-> For all other uses of this crate (as a binary or library) this is maintained
-> by the Cargo team, primarily for use by Cargo and not intended for external
-> use (except as a transitive dependency). This crate may make major changes to
-> its APIs.
+> 카고 바이너리는 러스트와 함께 카고 팀에 의해 유지 보수되고 있습니다.
+> 이러한 기여는 더 넓은 생태계를 활용할 수 있도록 하는 데에 목표를 두고 있습니다.
+> 그 외에 이 크레이트<sup>(crate)</sup>를 (바이너리 혹은 라이브러리로) 사용하는 경우, 카고 팀은 주로 카고 자체에서 사용하기 위한 목적으로 카코를 유지 보수하며, 이를 외부에서 사용되는 것을 의도하지 않습니다 (전이적 의존성<sup>(transitive dependency)</sup>으로 사용되는 경우는 제외). 따라서 이 크레이트의 API는 대폭 변경될 수도 있습니다.
 
 
-## Compiling from Source
+## 소스 컴파일하기
 
-### Requirements
+### 사전 요구 사항
 
-Cargo requires the following tools and packages to build:
+카고를 빌드하는 데에는 다음 도구들이 요구됩니다:
 
-* `cargo` and `rustc`
-* A C compiler [for your platform](https://github.com/rust-lang/cc-rs#compile-time-requirements)
-* `git` (to clone this repository)
+* `cargo`와 `rustc`
+* [자신의 플랫폼에 호환되는](https://github.com/rust-lang/cc-rs#compile-time-requirements) C 컴파일러
+* `git` (해당 저장소를 클론<sup>(clone)</sup>하는 목적으로 사용)
 
-**Other requirements:**
+**다른 사전 요구 사항:**
 
-The following are optional based on your platform and needs.
+다음 항목들이 플랫폼이나 필요에 따라 요구되기도 합니다.
 
-* `pkg-config` — This is used to help locate system packages, such as `libssl` headers/libraries. This may not be required in all cases, such as using vendored OpenSSL, or on Windows.
-* OpenSSL — Only needed on Unix-like systems and only if the `vendored-openssl` Cargo feature is not used.
+* `pkg-config` — `libssl` 헤더/라이브러리와 같은 시스템 패키지를 찾을 수 있도록 도와주는 역할을 담당합니다. 벤더링된 OpenSSL이나 윈도우를 사용하는 등, 필요하지 않은 경우가 있을 수도 있습니다.
+* OpenSSL - UNIX 계열 시스템에서 `vendored-openssl` 카고 기능을 사용하지 않는 경우에만 필요합니다.
 
-  This requires the development headers, which can be obtained from the `libssl-dev` package on Ubuntu or `openssl-devel` with apk or yum or the `openssl` package from Homebrew on macOS.
+  OpenSSL은 개발용 헤더를 필요로 하는데, 우분투의 apk나 yum을 통해 설치할 수 있는 `libssl-dev` 패키지나, macOS의 Homebrew를 통해 설치할 수 있는 `openssl` 패키지를 통해 설치할 수 있습니다.
 
-  If using the `vendored-openssl` Cargo feature, then a static copy of OpenSSL will be built from source instead of using the system OpenSSL.
-  This may require additional tools such as `perl` and `make`.
+  `vendored-openssl` 카고 기능을 사용하고 있다면, 시스템의 OpenSSL을 사용하기보다 OpenSSL 소스의 복사본을 통해 정적 빌드가 따로 진행됩니다.
 
-  On macOS, common installation directories from Homebrew, MacPorts, or pkgsrc will be checked. Otherwise it will fall back to `pkg-config`.
+  macOS에서는 일반적으로 Homebrew, MacPorts, pkgsrc를 통한 설치 방법을 확인할 수 있습니다.
 
-  On Windows, the system-provided Schannel will be used instead.
+  윈도우에서는 시스템에서 제공하는 Schannel을 대신 사용합니다.
 
-  LibreSSL is also supported.
+  LibreSSL 또한 지원됩니다.
 
-**Optional system libraries:**
+**선택적 시스템 라이브러리**:
 
-The build will automatically use vendored versions of the following libraries. However, if they are provided by the system and can be found with `pkg-config`, then the system libraries will be used instead:
+빌드 시 다음 라이브러리의 벤더링된 버전이 자동으로 사용됩니다. 하지만, 시스템이 해당 라이브러리를 제공하고 `pkg-config`를 통해 찾을 수 있다면, 시스템 라이브러리가 대신 사용되기도 합니다.
 
-* [`libcurl`](https://curl.se/libcurl/) — Used for network transfers.
-* [`libgit2`](https://libgit2.org/) — Used for fetching git dependencies.
-* [`libssh2`](https://www.libssh2.org/) — Used for SSH access to git repositories.
-* [`libz`](https://zlib.net/) (AKA zlib) — Used by the above C libraries for data compression. (Rust code uses [`zlib-rs`](https://github.com/trifectatechfoundation/zlib-rs) instead.)
+* [`libcurl`](https://curl.se/libcurl/) — 네트워크 전송을 위해 사용함.
+* [`libgit2`](https://libgit2.org/) — Git 의존성을 가져오는 데 사용함.
+* [`libssh2`](https://www.libssh2.org/) — SSH를 통해 Git 저장소에 접근하는 데 사용함.
+* 위에 기재한 C 라이브러리들에 의해 데이터 압축에 사용됨. (러스트 코드에서는 [`zlib-rs`](https://github.com/trifectatechfoundation/zlib-rs)를 대신 사용함.)
 
-It is recommended to use the vendored versions as they are the versions that are tested to work with Cargo.
+벤더링된 버전이 카고와 작동하는지 테스트된 버전이기 떄문에 벤더링된 버전을 사용하는 것을 권장합니다.
 
-### Compiling
+### 컴파일
 
-First, you'll want to check out this repository
+우선, 이 저장소를 클론해 주세요.
 
 ```
 git clone https://github.com/rust-lang/cargo.git
 cd cargo
 ```
 
-With `cargo` already installed, you can simply run:
+`cargo`가 이미 설치되어 있다면, 단순히 다음 명령어를 실행해 주세요.
 
 ```
 cargo build --release
 ```
 
-## Adding new subcommands to Cargo
+## 카고에 새로운 하위 명령어 추가하기
 
-Cargo is designed to be extensible with new subcommands without having to modify
-Cargo itself. See [the Wiki page][third-party-subcommands] for more details and
-a list of known community-developed subcommands.
+카고는 카고 자체를 수정하지 않고도 새로운 하위 명령어를 확장할 수 있도록 설계되었습니다. 더 자세한 내용과 커뮤니티에서 개발된 잘 알려진 하위 명령어의 목록은 [위키 페이지][서드파티-하위-명령어]를 참고해 주세요.
 
-[third-party-subcommands]: https://github.com/rust-lang/cargo/wiki/Third-party-cargo-subcommands
+[서드파티-하위-명령어]: https://github.com/rust-lang/cargo/wiki/Third-party-cargo-subcommands
 
 
-## Releases
+## 릴리즈
 
-Cargo releases coincide with Rust releases.
-High level release notes are available as part of [Rust's release notes][rel].
-Detailed release notes are available in the [changelog].
+카고는 러스트와 함께 릴리즈됩니다.
+간단한 릴리즈 노트는 [러스트 릴리즈 노트][rel]에서 확인할 수 있습니다.
+자세한 릴리즈 노트는 [변경 이력 페이지<sup>(changelog)</sup>]에서 확인할 수 있습니다.
 
 [rel]: https://github.com/rust-lang/rust/blob/master/RELEASES.md
-[changelog]: https://doc.rust-lang.org/nightly/cargo/CHANGELOG.html
+[변경 이력 페이지<sup>(changelog)</sup>]: https://doc.rust-lang.org/nightly/cargo/CHANGELOG.html
 
-## Reporting issues
+## 이슈 보고하기
 
-Found a bug? We'd love to know about it!
+버그를 찾으셨나요? 저희에게 알려 주시면 감사하겠습니다!
 
-Please report all issues on the GitHub [issue tracker][issues].
+모든 이슈는 GitHub의 [이슈 트래커<sup>(issue tracker)</sup>][issues]를 통해 보고해 주세요.
 
 [issues]: https://github.com/rust-lang/cargo/issues
 
-## Contributing
+## 기여하기
 
-See the **[Cargo Contributor Guide]** for a complete introduction
-to contributing to Cargo.
+카고에 기여하는 안내의 모든 것들은 [**카고 기여 가이드**][카고 기여자 가이드]에 있습니다. 해당 문서를 참고해 주세요.
 
-Code documentation: <https://doc.rust-lang.org/nightly/nightly-rustc/cargo/>
+코드 문서: <https://doc.rust-lang.org/nightly/nightly-rustc/cargo/>
 
-## License
+## 라이선스
 
-Cargo is primarily distributed under the terms of both the MIT license
-and the Apache License (Version 2.0).
+카고는 주로 MIT 라이선스와 Apache 라이선스(버전 2.0)을 조건에 따라 동시에 사용하여 배포됩니다.
 
-See [LICENSE-APACHE](LICENSE-APACHE) and [LICENSE-MIT](LICENSE-MIT) for details.
+[Apache 라이선스](LICENSE-APACHE)와 [MIT 라이선스](LICENSE-MIT) 페이지를 통해 더 자세한 내용을 확인해 보세요.
 
-### Third party software
+### 서드파티 소프트웨어
 
-This product includes software developed by the OpenSSL Project
-for use in the OpenSSL Toolkit (https://www.openssl.org/).
+이 프로젝트는 OpenSSL Toolkit을 사용하기 위해 OpenSSL 프로젝트에서 개발한 소프트웨어가 포함되어 있습니다. (https://www.openssl.org/)
 
-In binary form, this product includes software that is licensed under the
-terms of the GNU General Public License, version 2, with a linking exception,
-which can be obtained from the [upstream repository][1].
+이 프로젝트는 바이너리 형태로는 링킹 예외 조항<sup>(linking exception)</sup>이 적용된 두 번째 버전의 GPL 라이선스<sup>(GNU General Public Licens</sup>가 적용되는 소프트웨어를 포함하고 있습니다. 해당 소프트웨어는 [업스트림<sup>(upstream)</sup> 저장소][1]에서 확인할 수 있습니다.
 
-See [LICENSE-THIRD-PARTY](LICENSE-THIRD-PARTY) for details.
+더 자세한 내용은 [서드파티 라이선스](LICENSE-THIRD-PARTY) 페이지를 참고해 주세요.
 
 [1]: https://github.com/libgit2/libgit2
 
