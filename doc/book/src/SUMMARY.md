@@ -1,10 +1,10 @@
 # Summary
 
-[Introduction](index.md)
+[소개](index.md)
 
-* [Getting Started](getting-started/index.md)
-    * [Installation](getting-started/installation.md)
-    * [First Steps with Cargo](getting-started/first-steps.md)
+* [시작하기](getting-started/index.md)
+    * [설치](getting-started/installation.md)
+    * [카고 첫발 내딛기](getting-started/first-steps.md)
 
 * [Cargo Guide](guide/index.md)
     * [Why Cargo Exists](guide/why-cargo-exists.md)

@@ -1,9 +1,8 @@
-# Getting Started
+# 시작하기
 
-To get started with Cargo, install Cargo (and Rust) and set up your first
-[*crate*][def-crate].
+카고를 사용을 시작하고자 카고(와 러스트)를 설치하고 여러분의 첫 크레이트(crate)를 구성합니다.
 
-* [Installation](installation.md)
-* [First steps with Cargo](first-steps.md)
+* [설치](installation.md)
+* [카고 첫발 내딛기](first-steps.md)
 
 [def-crate]:  ../appendix/glossary.md#crate  '"crate" (glossary entry)'

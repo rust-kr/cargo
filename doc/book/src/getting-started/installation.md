@@ -1,37 +1,32 @@
-# Installation
+# 설치
 
-## Install Rust and Cargo
+## 러스트와 카고 설치하기
 
-The easiest way to get Cargo is to install the current stable release of [Rust]
-by using [rustup]. Installing Rust using `rustup` will also install `cargo`.
+카고를 설치하는 가장 쉬운 방법은 [rustup]을 통해 [러스트]의 최신 안정 버전을 설치하는 것입니다. `rustup`을 통해 러스트를 설치하면 `cargo` 또한 같이 설치됩니다.
 
-On Linux and macOS systems, this is done as follows:
+리눅스나 macOS 시스템에서는 다음과 같이 설치할 수 있습니다:
 
 ```console
 curl https://sh.rustup.rs -sSf | sh
 ```
 
-It will download a script, and start the installation. If everything goes well,
-you’ll see this appear:
+이 명령어를 실행하면 스크립트 파일이 다운로드되고 설치가 시작됩니다. 모든 과정이 정상적으로 진행되면, 다음 메세지를 확인할 수 있게 됩니다:
 
 ```console
 Rust is installed now. Great!
 ```
 
-On Windows, download and run [rustup-init.exe]. It will start the installation
-in a console and present the above message on success.
+윈도우에서는 [rustup-init.exe]을 다운로드하고 실행합니다. 이 설치 파일은 콘솔에서 설치를 시작하고, 설치가 성공적으로 완료되면 위의 메세지를 표시합니다.
 
-After this, you can use the `rustup` command to also install `beta` or `nightly`
-channels for Rust and Cargo.
+그 이후, `rustup` 명령어를 사용하여 러스트와 카고의 `beta` 혹은 `nightly` 채널도 설치할 수 있습니다.
 
-For other installation options and information, visit the
-[install][install-rust] page of the Rust website.
+다른 설치 옵션이나 정보가 필요하다면, 러스트 웹사이트의 [설치][install-rust] 페이지를 참고해 보세요.
 
-## Build and Install Cargo from Source
+## 카고 소스를 빌드하고 설치하기
 
-Alternatively, you can [build Cargo from source][compiling-from-source].
+그 외 방법으로, [카고 소스를 빌드][compiling-from-source]할 수 있습니다.
 
-[rust]: https://www.rust-lang.org/
+[러스트]: https://www.rust-lang.org/
 [rustup]: https://rustup.rs/
 [rustup-init.exe]: https://win.rustup.rs/
 [install-rust]: https://www.rust-lang.org/tools/install
