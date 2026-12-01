@@ -1,13 +1,8 @@
-# Tests
+# 테스트
 
-Cargo can run your tests with the `cargo test` command. Cargo looks for tests
-to run in two places: in each of your `src` files and any tests in `tests/`.
-Tests in your `src` files should be unit tests and [documentation tests].
-Tests in `tests/` should be integration-style tests. As such, you’ll need to
-import your crates into the files in `tests`.
+카고의 `cargo test` 명령어로 테스트를 실행할 수 있습니다. 카고는 두 경로에서 테스트를 찾습니다. `src` 내 각각의 파일과 `tests/` 경로에 있는 모든 테스트를 읽습니다. `src` 경로에 있는 테스트는 유닛 테스트<sup>(unit test)</sup>나 [문서 테스트]이어야 합니다. `tests/` 내의 테스트는 통합 테스트<sup>(integration test)</sup>여야 합니다. 따라서 `tests` 경로 내 파일에서 크레이트를 임포트하여야 합니다.
 
-Here's an example of running `cargo test` in our [package][def-package], which
-currently has no tests:
+아래 예제는 [패키지][def-package]에서 `cargo test`를 실행하는 예시입니다. 지금은 테스트가 존재하지 않습니다.
 
 ```console
 $ cargo test
@@ -20,25 +15,20 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 ```
 
-If your package had tests, you would see more output with the correct number of
-tests.
+패키지에 테스트가 있었다면 실제 테스트의 개수와 함께 더 많은 출력 결과를 확인할 수 있었을 것입니다.
 
-You can also run a specific test by passing a filter:
+필터를 전달하여 특정 테스트만 실행할 수도 있습니다.
 
 ```console
 $ cargo test foo
 ```
 
-This will run any test with `foo` in its name.
+이 명령어는 `foo`가 이름에 들어간 모든 테스트를 실행합니다.
 
-`cargo test` runs additional checks as well. It will compile any examples
-you’ve included to ensure they still compile. It also runs documentation
-tests to ensure your code samples from documentation comments compile.
-Please see the [testing guide][testing] in the Rust documentation for a general
-view of writing and organizing tests. See [Cargo Targets: Tests] to learn more
-about different styles of tests in Cargo.
+`cargo test`는 추가적인 검사도 수행합니다. 패키지에 포함한 모든 예제 코드를 컴파일하여 여전히 정상적으로 컴파일되는지 확인합니다. 문서 테스트도 실행하여 문서 주석에 있는 샘플 코드들이 정상적으로 컴파일되는지 확인하기도 합니다.
+테스트를 작성하고 구성하는 방법에 대한 전반적인 내용을 확인하려면 러스트 문서의 [테스팅 가이드][testing]를 참고해 주세요. 카고에서 지원하는 여러 스타일의 테스트에 대해 더 알아보고 싶다면 [카고 타겟: 테스트]를 참고해 주세요.
 
-[documentation tests]: ../../rustdoc/write-documentation/documentation-tests.html
+[문서 테스트]: ../../rustdoc/write-documentation/documentation-tests.html
 [def-package]:  ../appendix/glossary.md#package  '"package" (glossary entry)'
 [testing]: ../../book/ch11-00-testing.html
-[Cargo Targets: Tests]: ../reference/cargo-targets.html#tests
+[카고 타겟: 테스트]: ../reference/cargo-targets.html#tests
