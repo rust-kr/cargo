@@ -1,7 +1,6 @@
-# Package Layout
+# 패키지 레이아웃
 
-Cargo uses conventions for file placement to make it easy to dive into a new
-Cargo [package][def-package]:
+카고는 새 카고 [패키지][def-package]를 살펴보기 쉽도록 하기 위해 관습적<sup>(conventional)</sup>인 파일 배치를 사용합니다.
 
 ```text
 .
@@ -33,32 +32,27 @@ Cargo [package][def-package]:
         └── test_module.rs
 ```
 
-* `Cargo.toml` and `Cargo.lock` are stored in the root of your package (*package
-  root*).
-* Source code goes in the `src` directory.
-* The default library file is `src/lib.rs`.
-* The default executable file is `src/main.rs`.
-    * Other executables can be placed in `src/bin/`.
-* Benchmarks go in the `benches` directory.
-* Examples go in the `examples` directory.
-* Integration tests go in the `tests` directory.
+* `Cargo.toml`과 `Cargo.lock`은 패키지의 최상단에 위치해 있습니다. (*패키지 루트*)
+* 소스 코드는 `src` 디렉터리로 들어갑니다.
+* 기본 라이브러리 파일은 `src/lib.rs`입니다.
+* 기본 실행 파일은 `src/main.rs`입니다.
+    * 다른 실행 파일들은 `/src/bin/`에 위치될 수 있습니다.
+* 벤치마크는 `benches` 디렉터리로 들어갑니다.
+* 예시 파일들은 `examples` 디렉터리로 들어갑니다.
+* 통합 테스트는 `tests` 디렉터리로 들어갑니다.
 
-If a binary, example, bench, or integration test consists of multiple source
-files, place a `main.rs` file along with the extra [*modules*][def-module]
-within a subdirectory of the `src/bin`, `examples`, `benches`, or `tests`
-directory. The name of the executable will be the directory name.
+바이너리 파일이나 예제, 혹은 통합 테스트가 여러 소스 파일로 구성되어 있다면, `main.rs` 파일을 `src/bin`, `examples`, `benches` 혹은 `tests` 하위 디렉터리 내의 추가 [*모듈*][def-module]과 함께 배치해 보세요. 실행 파일의 이름은 디렉터리 이름과 동일하게 지정됩니다.
 
 > [!NOTE]
-> By convention, binaries, examples, benches and integration tests follow `kebab-case` naming style, unless there are compatibility reasons to do otherwise (e.g. compatibility with a pre-existing binary name). Modules within those targets are `snake_case` following the [Rust standard](https://rust-lang.github.io/rfcs/0430-finalizing-naming-conventions.html).
+> 통상적으로 호환성 문제가 없는 한 바이너리, 예제, 벤치마크 및 통합 테스트는 케밥 케이스(`kebab-case`) 명명 규칙을 따릅니다. (예: 기존에 존재하는 바이너리 이름과의 호환성) 이러한 타깃 내의 모듈은 [러스트 표준](https://rust-lang.github.io/rfcs/0430-finalizing-naming-conventions.html)을 준수하여 스네이크 케이스(`snake_case`)를 사용합니다.
 
-You can learn more about Rust's module system in [the book][book-modules].
+러스트의 모듈 시스템에 대해 [the book][book-modules]에서 더 자세히 알아볼 수 있습니다.
 
-See [Configuring a target] for more details on manually configuring targets.
-See [Target auto-discovery] for more information on controlling how Cargo
-automatically infers target names.
+타깃을 수동으로 설정하는 방법에 대해 더 알아보려면 [타깃 설정하기]를 확인해 보세요.
+카고가 어떻게 타깃 이름을 자동으로 추론하는지 더 알아보려면 [타깃 자동 탐색]을 확인해 보세요.
 
 [book-modules]: ../../book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html
-[Configuring a target]: ../reference/cargo-targets.md#configuring-a-target
+[타깃 설정하기]: ../reference/cargo-targets.md#configuring-a-target
 [def-package]:           ../appendix/glossary.md#package          '"package" (glossary entry)'
 [def-module]:            ../appendix/glossary.md#module           '"module" (glossary entry)'
-[Target auto-discovery]: ../reference/cargo-targets.md#target-auto-discovery
+[타깃 자동 탐색]: ../reference/cargo-targets.md#target-auto-discovery
