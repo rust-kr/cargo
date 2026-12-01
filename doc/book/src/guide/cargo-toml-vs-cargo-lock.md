@@ -6,7 +6,7 @@
 * `Cargo.lock`은 종속성들의 정확한 정보를 가지고 있고 카고에 의해 관리되어 직접 편집되어서는 안 됩니다.
 
 확실하지 않다면 (예를 들어 git과 같은) 버전 컨트롤 시스템으로 추적해 보세요.
-그 이유와 다른 대안적인 접근에 어떤 것이 있는지 더 깊이 알아보고 싶다면 [FAQ 섹션의 "왜 Cargo.lock를 버전 컨트롤 시스템으로 추적하나요?"](../faq.md#why-have-cargolock-in-version-control)를 읽어 보세요.
+그 이유와 다른 대안적인 접근에 어떤 것이 있는지 더 깊이 알아보고 싶다면 [FAQ 섹션의 "왜 Cargo.lock을 버전 컨트롤 시스템으로 추적하나요?"](../faq.md#why-have-cargolock-in-version-control)를 읽어 보세요.
 [최신 의존성 검증](continuous-integration.md#verifying-latest-dependencies)을 함께 사용해 보는 것을 권장합니다.
 
 이제 조금 더 깊이 파고 들어가 보겠습니다.
