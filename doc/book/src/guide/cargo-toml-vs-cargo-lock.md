@@ -1,24 +1,17 @@
 # Cargo.toml vs Cargo.lock
 
-`Cargo.toml` and `Cargo.lock` serve two different purposes. Before we talk
-about them, here’s a summary:
+`Cargo.toml`과 `Cargo.lock`는 서로 다른 두 역할을 수행합니다. 이 내용에 대해 다루기 전에 요약을 간단하게 살펴보겠습니다.
 
-* `Cargo.toml` is about describing your dependencies in a broad sense, and is
-  written by you.
-* `Cargo.lock` contains exact information about your dependencies. It is
-  maintained by Cargo and should not be manually edited.
+* `Cargo.toml`은 더 넓은 의미에서 종속성을 설명하는 역할을 하고 유저가 작성합니다.
+* `Cargo.lock`은 종속성들의 정확한 정보를 가지고 있고 카고에 의해 관리되어 직접 편집되어서는 안 됩니다.
 
-When in doubt, check `Cargo.lock` into the version control system (e.g. Git).
-For a better understanding of why and what the alternatives might be, see
-[“Why have Cargo.lock in version control?” in the FAQ](../faq.md#why-have-cargolock-in-version-control).
-We recommend pairing this with
-[Verifying Latest Dependencies](continuous-integration.md#verifying-latest-dependencies).
+확실하지 않다면 (예를 들어 git과 같은) 버전 컨트롤 시스템으로 추적해 보세요.
+그 이유와 다른 대안적인 접근에 어떤 것이 있는지 더 깊이 알아보고 싶다면 [FAQ 섹션의 "왜 Cargo.lock를 버전 컨트롤 시스템으로 추적하나요?"](../faq.md#why-have-cargolock-in-version-control)를 읽어 보세요.
+[최신 의존성 검증](continuous-integration.md#verifying-latest-dependencies)을 함께 사용해 보는 것을 권장합니다.
 
-Let’s dig in a little bit more.
+이제 조금 더 깊이 파고 들어가 보겠습니다.
 
-`Cargo.toml` is a [**manifest**][def-manifest] file in which you can specify a
-bunch of different metadata about your package. For example, you can say that you
-depend on another package:
+`Cargo.toml`은 패키지에 대한 다양한 메타데이터를 지정할 수 있는 [**매니페스트**][def-manifest] 파일입니다. 예를 들어, 패키지가 다른 패키지에 의존한다는 것을 명시할 수 있습니다.
 
 ```toml
 [package]
@@ -30,32 +23,20 @@ edition = "2024"
 regex = { git = "https://github.com/rust-lang/regex.git" }
 ```
 
-This package has a single dependency, on the `regex` library. It states in
-this case to rely on a particular Git repository that lives on
-GitHub. Since you haven’t specified any other information, Cargo assumes that
-you intend to use the latest commit on the default branch to build our package.
+이 패키지는 `regex` 라이브러리 한 개의 종속성을 가지고 있습니다. 이 경우에는 `Cargo.toml`이 깃허브에 있는 특정한 git 저장소에 의존하도록 명시되어 있습니다. 다른 정보를 지정하지 않았으므로, 카고는 기본 브랜치의 가장 최신인 커밋을 사용하여 패키지를 빌드하는 것으로 간주합니다.
 
-Sound good? Well, there’s one problem: If you build this package today, and
-then you send a copy to me, and I build this package tomorrow, something bad
-could happen. There could be more commits to `regex` in the meantime, and my
-build would include new commits while yours would not. Therefore, we would
-get different builds. This would be bad because we want reproducible builds.
+멋지게 들리지 않나요? 사실 한 가지 문제가 있습니다. 지금 패키지를 빌드하고 다른 사람에게 패키지를 복사해 준다고 가정해 보겠습니다. 내일 그 사람이 패키지를 빌드할 때 무언가 나쁜 일이 일어날 수도 있습니다. 그 사이에 `regex`에 커밋이 더 추가될 수 있고, 그 빌드가 여러분의 빌드에 포함되지 않은 새로운 커밋이 포함될 수 있는 것입니다. 사람들은 재현 가능한 빌드<sup>(reproducible build)</sup>를 원하기 때문에 이는 바람직하지 않을 수 있습니다.
 
-You could fix this problem by defining a specific `rev` value in our `Cargo.toml`,
-so Cargo could know exactly which revision to use when building the package:
+이 문제를 특정한 `rev` 값을 `Cargo.toml`에 정의함으로써 해결할 수 있습니다. 이렇게 하면 카고가 정확히 어떤 리비전을 사용해야 하는지 알 수 있습니다.
 
 ```toml
 [dependencies]
 regex = { git = "https://github.com/rust-lang/regex.git", rev = "9f9f693" }
 ```
 
-Now our builds will be the same. But there’s a big drawback: now you have to
-manually think about SHA-1s every time you want to update our library. This is
-both tedious and error prone.
+이제 전달해준 빌드가 동일해질 것입니다. 하지만 여기에는 큰 단점이 있습니다. SHA-1 해시 값을 라이브러리를 업데이트할 때마다 직접 확인해야 한다는 것입니다. 이는 번거로울 뿐 아니라 실수를 유발하기 쉽습니다.
 
-Enter the `Cargo.lock`. Because of its existence, you don’t need to manually
-keep track of the exact revisions: Cargo will do it for you. When you have a
-manifest like this:
+`Cargo.lock`을 열어 보겠습니다. 이 파일이 존재하는 덕분에 직접 정확한 리비전을 추적하고 관리할 필요가 없습니다. 아래와 같은 매니페스트가 존재할 때 카고가 이 일을 대신 해 줄 것입니다.
 
 ```toml
 [package]
@@ -67,8 +48,7 @@ edition = "2024"
 regex = { git = "https://github.com/rust-lang/regex.git" }
 ```
 
-Cargo will take the latest commit and write that information out into your
-`Cargo.lock` when you build for the first time. That file will look like this:
+카고는 빌드를 처음 할 때 가장 최신인 커밋을 가져와서 `Cargo.lock`에 그 정보를 기록합니다. `Cargo.lock` 파일은 이렇게 생겼습니다.
 
 ```toml
 [[package]]
@@ -84,23 +64,16 @@ version = "1.5.0"
 source = "git+https://github.com/rust-lang/regex.git#9f9f693768c584971a4d53bc3c586c33ed3a6831"
 ```
 
-You can see that there’s a lot more information here, including the exact
-revision you used to build. Now when you give your package to someone else,
-they’ll use the exact same SHA, even though you didn’t specify it in your
-`Cargo.toml`.
+이 파일에 빌드에 사용된 정확한 리비전을 포함하여 많은 정보가 추가된 것을 확인할 수 있습니다. 이제 패키지를 다른 사람에게 전달하면, 여러분이 `Cargo.toml`에 지정하지 않았더라도 그 사람은 정확히 똑같은 SHA 해시 값을 사용할 것입니다.
 
-When you're ready to opt in to a new version of the library, Cargo can
-re-calculate the dependencies and update things for you:
+라이브러리의 새 버전을 사용할 준비가 되었다면, 카고가 종속성을 다시 계산하고 필요한 사항들을 대신 업데이트해 줄 수 있습니다.
 
 ```console
 $ cargo update         # updates all dependencies
 $ cargo update regex   # updates just “regex”
 ```
 
-This will write out a new `Cargo.lock` with the new version information. Note
-that the argument to `cargo update` is actually a
-[Package ID Specification](../reference/pkgid-spec.md) and `regex` is just a
-short specification.
+이 명령어는 새 리비전 정보를 이용하여 새로운 `Cargo.lock` 파일을 작성합니다. `cargo update`에 전달하는 인자는 사실 [패키지 ID 명세](../reference/pkgid-spec.md)이고 `regex`는 단지 이를 간략하게 표현한 명세라는 점을 유의해 주세요.
 
 [def-manifest]:  ../appendix/glossary.md#manifest  '"manifest" (glossary entry)'
 [def-package]:   ../appendix/glossary.md#package   '"package" (glossary entry)'
