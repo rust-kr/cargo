@@ -44,7 +44,7 @@ fn main() {
 }
 ```
 
-카고가 "hello world" 프로그램을 생성해 준 것입니다. 이 프로그램은 [***바이너리 크레이트<sup>(binary crate)</sup>***][def-crate]로도 알려져 있습니다. 이 파일을 컴파일해 보겠습니다.
+카고가 "hello world" 프로그램을 생성해 주었습니다. 이 프로그램은 [***바이너리 크레이트<sup>(binary crate)</sup>***][def-crate]로도 알려져 있습니다. 이 파일을 컴파일해 보겠습니다.
 
 ```console
 $ cargo build

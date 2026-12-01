@@ -57,7 +57,7 @@ $ ./target/debug/hello_world
 Hello, world!
 ```
 
-`cargo run` 명령어를 사용하여 컴파일하고 실행할 수도 있습니다. 단 한 단계로 말이죠. (마지막에 컴파일한 이후로 코드에 변화가 생기지 않았다면 `Compiling`이 나오지 않을 겁니다.)
+`cargo run` 명령어를 사용하여 컴파일하고 실행할 수도 있습니다. 이는 단 한 단계로 진행됩니다. (마지막에 컴파일한 이후로 코드에 변화가 생기지 않았다면 `Compiling`이 나오지 않을 겁니다.)
 
 ```console
 $ cargo run
