@@ -50,7 +50,7 @@
 * [`libssh2`](https://www.libssh2.org/) — SSH를 통해 Git 저장소에 접근하는 데 사용함.
 * 위에 기재한 C 라이브러리들에 의해 데이터 압축에 사용됨. (러스트 코드에서는 [`zlib-rs`](https://github.com/trifectatechfoundation/zlib-rs)를 대신 사용함.)
 
-벤더링된 버전이 카고와 작동하는지 테스트된 버전이기 떄문에 벤더링된 버전을 사용하는 것을 권장합니다.
+벤더링된 버전이 카고와 작동하는지 테스트된 버전이기 때문에 벤더링된 버전을 사용하는 것을 권장합니다.
 
 ### 컴파일
 
@@ -74,11 +74,11 @@ cargo build --release
 [서드파티-하위-명령어]: https://github.com/rust-lang/cargo/wiki/Third-party-cargo-subcommands
 
 
-## 릴리즈
+## 릴리스
 
-카고는 러스트와 함께 릴리즈됩니다.
-간단한 릴리즈 노트는 [러스트 릴리즈 노트][rel]에서 확인할 수 있습니다.
-자세한 릴리즈 노트는 [변경 이력 페이지<sup>(changelog)</sup>]에서 확인할 수 있습니다.
+카고는 러스트와 함께 릴리스됩니다.
+간단한 릴리스 노트는 [러스트 릴리스 노트][rel]에서 확인할 수 있습니다.
+자세한 릴리스 노트는 [변경 이력 페이지<sup>(changelog)</sup>]에서 확인할 수 있습니다.
 
 [rel]: https://github.com/rust-lang/rust/blob/master/RELEASES.md
 [변경 이력 페이지<sup>(changelog)</sup>]: https://doc.rust-lang.org/nightly/cargo/CHANGELOG.html
@@ -99,7 +99,7 @@ cargo build --release
 
 ## 라이선스
 
-카고는 주로 MIT 라이선스와 Apache 라이선스(버전 2.0)을 조건에 따라 동시에 사용하여 배포됩니다.
+카고는 주로 MIT 라이선스와 Apache 라이선스(버전 2.0)를 조건에 따라 동시에 사용하여 배포됩니다.
 
 [Apache 라이선스](LICENSE-APACHE)와 [MIT 라이선스](LICENSE-MIT) 페이지를 통해 더 자세한 내용을 확인해 보세요.
 

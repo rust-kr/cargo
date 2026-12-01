@@ -8,7 +8,7 @@
 
 **[시작하기](getting-started/index.md)**
 
-카고를 사용을 시작하고자 카고(와 러스트)를 설치하고 여러분의 첫 [*크레이트<sup>(crate)</sup>*][def-crate]를 구성합니다.
+카고 사용을 시작하고자 카고(와 러스트)를 설치하고 여러분의 첫 [*크레이트<sup>(crate)</sup>*][def-crate]를 구성합니다.
 
 **[카고 가이드](guide/index.md)**
 
@@ -30,7 +30,7 @@
 
 **기타 문서:**
 * [변경 이력<sup>(changelog)</sup>](CHANGELOG.md)
-  --- 카고의 각 릴리즈에 대한 상세한 변경 사항.
+  --- 카고의 각 릴리스에 대한 상세한 변경 사항.
 * [러스트 문서 웹사이트](https://doc.rust-lang.org/) --- 공식 러스트 문서 및 도구 링크.
 
 [def-crate]:            ./appendix/glossary.md#crate            '"crate" (glossary entry)'
