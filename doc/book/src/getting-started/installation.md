@@ -2,7 +2,7 @@
 
 ## 러스트와 카고 설치하기
 
-카고를 설치하는 가장 쉬운 방법은 [rustup]을 통해 [러스트]의 최신 안정 버전을 설치하는 것입니다. `rustup`을 통해 러스트를 설치하면 `cargo` 또한 같이 설치됩니다.
+카고를 설치하는 가장 쉬운 방법은 [rustup]을 통해 [러스트][rust]의 최신 안정 버전을 설치하는 것입니다. `rustup`을 통해 러스트를 설치하면 `cargo` 또한 같이 설치됩니다.
 
 리눅스나 macOS 시스템에서는 다음과 같이 설치할 수 있습니다:
 
@@ -26,7 +26,7 @@ Rust is installed now. Great!
 
 그 외 방법으로, [카고 소스를 빌드][compiling-from-source]할 수 있습니다.
 
-[러스트]: https://www.rust-lang.org/
+[rust]: https://www.rust-lang.org/
 [rustup]: https://rustup.rs/
 [rustup-init.exe]: https://win.rustup.rs/
 [install-rust]: https://www.rust-lang.org/tools/install

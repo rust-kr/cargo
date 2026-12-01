@@ -17,12 +17,12 @@
 
 카고<sup>(Cargo)</sup>는 러스트 프로젝트의 종속성을 다운로드하고 프로젝트에 다운로드하는 역할을 담당합니다.
 
-**카고 시작해 보기**, [카고 책]에서 더 알아보세요.
+**카고 시작해 보기**, [카고 책][The Cargo Book]에서 더 알아보세요.
 
-**카고 자체를 개발해 보기**, [카고 기여자 가이드]를 읽어 보세요.
+**카고 자체를 개발해 보기**, [카고 기여자 가이드][Cargo Contributor Guide]를 읽어 보세요.
 
-[카고 책]: https://doc.rust-lang.org/cargo/
-[카고 기여자 가이드]: https://rust-lang.github.io/cargo/contrib/
+[The Cargo Book]: https://doc.rust-lang.org/cargo/
+[Cargo Contributor Guide]: https://rust-lang.github.io/cargo/contrib/
 
 > 카고 바이너리는 러스트와 함께 카고 팀에 의해 유지 보수되고 있습니다.
 > 이러한 기여는 더 넓은 생태계를 활용할 수 있도록 하는 데에 목표를 두고 있습니다.
@@ -84,19 +84,19 @@ cargo build --release
 
 ## 카고에 새로운 하위 명령어 추가하기
 
-카고는 카고 자체를 수정하지 않고도 새로운 하위 명령어를 확장할 수 있도록 설계되었습니다. 더 자세한 내용과 커뮤니티에서 개발된 잘 알려진 하위 명령어의 목록은 [위키 페이지][써드파티-하위-명령어]를 참고해 주세요.
+카고는 카고 자체를 수정하지 않고도 새로운 하위 명령어를 확장할 수 있도록 설계되었습니다. 더 자세한 내용과 커뮤니티에서 개발된 잘 알려진 하위 명령어의 목록은 [위키 페이지][third-party-subcommands]를 참고해 주세요.
 
-[써드파티-하위-명령어]: https://github.com/rust-lang/cargo/wiki/Third-party-cargo-subcommands
+[third-party-subcommands]: https://github.com/rust-lang/cargo/wiki/Third-party-cargo-subcommands
 
 
 ## 릴리스
 
 카고는 러스트와 함께 릴리스됩니다.
 간단한 릴리스 노트는 [러스트 릴리스 노트][rel]에서 확인할 수 있습니다.
-자세한 릴리스 노트는 [변경 이력 페이지<sup>(changelog)</sup>]에서 확인할 수 있습니다.
+자세한 릴리스 노트는 [변경 이력 페이지<sup>(changelog)</sup>][changelog]에서 확인할 수 있습니다.
 
 [rel]: https://github.com/rust-lang/rust/blob/master/RELEASES.md
-[변경 이력 페이지<sup>(changelog)</sup>]: https://doc.rust-lang.org/nightly/cargo/CHANGELOG.html
+[changelog]: https://doc.rust-lang.org/nightly/cargo/CHANGELOG.html
 
 ## 이슈 보고하기
 
@@ -108,7 +108,7 @@ cargo build --release
 
 ## 기여하기
 
-카고에 기여하는 안내의 모든 것들은 [**카고 기여 가이드**][카고 기여자 가이드]에 있습니다. 해당 문서를 참고해 주세요.
+카고에 기여하는 안내의 모든 것들은 [**카고 기여 가이드**][Cargo Contributor Guide]에 있습니다. 해당 문서를 참고해 주세요.
 
 코드 문서: <https://doc.rust-lang.org/nightly/nightly-rustc/cargo/>
 

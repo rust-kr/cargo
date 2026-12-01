@@ -48,11 +48,11 @@
 
 러스트의 모듈 시스템에 대해 [the book][book-modules]에서 더 자세히 알아볼 수 있습니다.
 
-타겟을 수동으로 설정하는 방법에 대해 더 알아보려면 [타겟 설정하기]를 확인해 보세요.
-카고가 어떻게 타겟 이름을 자동으로 추론하는지 더 알아보려면 [타겟 자동 탐색]을 확인해 보세요.
+타겟을 수동으로 설정하는 방법에 대해 더 알아보려면 [타겟 설정하기][Configuring a target]를 확인해 보세요.
+카고가 어떻게 타겟 이름을 자동으로 추론하는지 더 알아보려면 [타겟 자동 탐색][Target auto-discovery]을 확인해 보세요.
 
 [book-modules]: ../../book/ch07-00-managing-growing-projects-with-packages-crates-and-modules.html
-[타겟 설정하기]: ../reference/cargo-targets.md#configuring-a-target
+[Configuring a target]: ../reference/cargo-targets.md#configuring-a-target
 [def-package]:           ../appendix/glossary.md#package          '"package" (glossary entry)'
 [def-module]:            ../appendix/glossary.md#module           '"module" (glossary entry)'
-[타겟 자동 탐색]: ../reference/cargo-targets.md#target-auto-discovery
+[Target auto-discovery]: ../reference/cargo-targets.md#target-auto-discovery
