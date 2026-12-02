@@ -1,12 +1,12 @@
-# Continuous Integration
+# 지속적 통합
 
-## Getting Started
+## 시작해 보기
 
-A basic CI will build and test your projects:
+간단한 지속적 통합으로 프로젝트를 빌드하고 테스트할 수 있습니다.
 
-### GitHub Actions
+### 깃허브 액션<sup>(GitHub Actions)</sup>
 
-To test your package on GitHub Actions, here is a sample `.github/workflows/ci.yml` file:
+깃허브 액션을 이용하여 패키지를 테스트하려면, 샘플 파일 `.github/workflows/ci.yml`를 확인해 보세요.
 
 ```yaml
 name: Cargo Build & Test
@@ -36,11 +36,11 @@ jobs:
 
 ```
 
-This will test all three release channels (note a failure in any toolchain version will fail the entire job). You can also click `"Actions" > "new workflow"` in the GitHub UI and select Rust to add the [default configuration](https://github.com/actions/starter-workflows/blob/main/ci/rust.yml) to your repo. See [GitHub Actions documentation](https://docs.github.com/en/actions) for more information.
+이 스크립트는 세 개의 릴리즈 채널<sup>(release channels)</sup>에서 모두 테스트를 수행합니다. (한 개의 툴체인 버전에서만 실패하더라도 모든 작업이 실패한 상태로 남게 됩니다.) 깃허브 UI에서 `"Actions" > "new workflow"`를 클릭하고 Rust를 선택하여 [기본 구성값](https://github.com/actions/starter-workflows/blob/main/ci/rust.yml)을 저장소에 추가할 수도 있습니다. 더 자세한 내용을 읽어보려면 [깃허브 액션 문서](https://docs.github.com/en/actions)를 참고해 주세요.
 
-### GitLab CI
+### 깃랩 지속적 통합
 
-To test your package on GitLab CI, here is a sample `.gitlab-ci.yml` file:
+패키지를 깃랩 지속적 통합을 이용하여 테스트하려면, 샘플 파일 `.gitlab-ci.yml`를 확인해 보세요:
 
 ```yaml
 stages:
@@ -62,16 +62,11 @@ rust-nightly:
   allow_failure: true
 ```
 
-This will test on the stable channel and nightly channel, but any
-breakage in nightly will not fail your overall build. Please see the
-[GitLab CI documentation](https://docs.gitlab.com/ce/ci/yaml/index.html) for more
-information.
+이 스크립트는 stable 채널과 nightly 채널에서 테스트를 진행합니다. 하지만 nightly 채널에서 테스트가 실패하여도 전체 테스트가 실패한 상태로 남지 않습니다. 더 자세한 내용을 읽어보려면 [깃랩 지속적 통합 문서](https://docs.gitlab.com/ce/ci/yaml/index.html)를 참고해 주세요
 
 ### builds.sr.ht
 
-To test your package on sr.ht, here is a sample `.build.yml` file.
-Be sure to change `<your repo>` and `<your project>` to the repo to clone and
-the directory where it was cloned.
+sr.ht에서 패키지를 테스트 하려면, 샘플 파일 `.build.yml`을 확인해 보세요. `<your repo>`와 `your project`를 클론할 저장소와 클론된 경로로 변경하는 것을 잊지 말아주세요.
 
 ```yaml
 image: archlinux
@@ -100,15 +95,12 @@ tasks:
       rustup run nightly cargo doc --no-deps ||:
 ```
 
-This will test and build documentation on the stable channel and nightly
-channel, but any breakage in nightly will not fail your overall build. Please
-see the [builds.sr.ht documentation](https://man.sr.ht/builds.sr.ht/) for more
-information.
+이 스크립트는 stable 채널과 nightly 채널에서 문서를 테스트하고 빌드합니다. 하지만 nightly 채널에서 테스트가 실패하여도 전체 테스트가 실패한 상태로 남지 않습니다. 더 자세한 내용을 읽어보려면 [builds.sr.ht 문서](https://man.sr.ht/builds.sr.ht/)를 참고해 주세요.
 
 
 ### CircleCI
 
-To test your package on CircleCI, here is a sample `.circleci/config.yml` file:
+CircleCI에서 패키지를 테스트하려면, 샘플 파일 `.circleci/config.yml`를 확인해 보세요.
 
 ```yaml
 version: 2.1
@@ -122,22 +114,17 @@ jobs:
       - run: cargo test
 ```
 
-To run more complex pipelines, including flaky test detection, caching, and artifact management, please see [CircleCI Configuration Reference](https://circleci.com/docs/configuration-reference/).
+불안정한 테스트<sup>(flaky test)</sup> 감지, 캐싱, 빌드 결과물<sup>(artifact)</sup> 관리 등, 더 복잡한 파이프라인<sup>(pipeline)</sup>을 실행하려면 [CircleCI 구성 참조 문서](https://circleci.com/docs/configuration-reference/)를 참고해 주세요.
 
-## Verifying Latest Dependencies
+## 최신 종속성 검증하기
 
-When [specifying dependencies](../reference/specifying-dependencies.md) in
-`Cargo.toml`, they generally match a range of versions.
-Exhaustively testing all version combination would be unwieldy.
-Verifying the latest versions would at least test for users who run [`cargo
-add`] or [`cargo install`].
+`Cargo.toml`에 [종속성을 지정할](../reference/specifying-dependencies.md) 때, 보통 종속성이 여러 버전 범위와 일치하도록 설정됩니다. 모든 버전 조합을 하나도 빠짐 없이<sup>(exhaustively)</sup> 테스트하느 것은 매우 어렵습니다. 최소한 최신 버전의 종속성만 확인함으로써, [`cargo add`]나 [`cargo install`]를 실행한 유저의 환경에서 테스트할 수 있습니다.
 
-When testing the latest versions some considerations are:
-- Minimizing external factors affecting local development or CI
-- Rate of new dependencies being published
-- Level of risk a project is willing to accept
-- CI costs, including indirect costs like if a CI service has a maximum for
-  parallel runners, causing new jobs to be serialized when at the maximum.
+최신 버전을 테스트 할 때 고려할 만한 사항에는 다음이 있습니다.
+- 로컬 개발이나 지속적 통합에 영향을 미칠 수 있는 외부적 요인 최소화하기
+- 새로운 의존성 버전이 배포되는 빈도
+- 프로젝트가 감수할 수 있는 위험 수준
+- 지속적 통합 비용. 최대 병렬 실행<sup>(parallel runners)</sup> 수에 도달했을 때, 새로운 작업이 직렬화 되는 문제. <sup>(병렬적으로 동시에 실행되지 않음.)</sup>
 
 Some potential solutions include:
 - [Not checking in the `Cargo.lock`][why-have-cargolock-in-version-control]
