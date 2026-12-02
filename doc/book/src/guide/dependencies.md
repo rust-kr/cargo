@@ -6,7 +6,7 @@
 
 ## 의존성 추가하기
 
-`Cargo.tml`이 `[dependencies]` 섹션을 아직 가지고 있지 않다면 추가하고, 그다음 원하는 [크레이트][def-crate]의 이름과 버전을 나열해 보세요. 이 예제는 `time` 크레이트를 의존성으로 추가합니다.
+`Cargo.tml`이 `[dependencies]` 섹션을 아직 가지고 있지 않다면 추가하고, 그다음 원하는 [크레이트][def-crate]의 이름과 버전을 나열해 보세요. 이 예제는 `time` 크레이트를 의존성으로 추가합니다:
 
 ```toml
 [dependencies]
@@ -17,7 +17,7 @@ time = "0.1.12"
 
 [SemVer]: https://semver.org
 
-`regex` 크레이트도 의존성으로 추가하려는 경우, 목록에 있는 모든 크레이트마다 `[dependencies]`를 추가할 필요가 없습니다. 다음 예제는 `time`과 `regex` 크레이트를 의존성으로 추가한 `Cargo.toml` 파일 전체의 모습입니다.
+`regex` 크레이트도 의존성으로 추가하려는 경우, 목록에 있는 모든 크레이트마다 `[dependencies]`를 추가할 필요가 없습니다. 다음 예제는 `time`과 `regex` 크레이트를 의존성으로 추가한 `Cargo.toml` 파일 전체의 모습입니다:
 
 ```toml
 [package]
@@ -30,7 +30,7 @@ time = "0.1.12"
 regex = "0.1.41"
 ```
 
-`cargo build`를 재실행하면 카고가 새 의존성과 의존성들이 의존하는 의존성들을 모두 가져올 것입니다. 가져온 의존성들은 컴파일되고, `Cargo.lock`이 업데이트됩니다.
+`cargo build`를 재실행하면 카고가 새 의존성과 의존성들이 의존하는 의존성들을 모두 가져올 것입니다. 가져온 의존성들은 컴파일되고, `Cargo.lock`이 업데이트됩니다:
 
 ```console
 $ cargo build
@@ -65,7 +65,7 @@ fn main() {
 }
 ```
 
-실행하면 다음이 출력될 것입니다.
+실행하면 다음이 출력될 것입니다:
 
 ```console
 $ cargo run

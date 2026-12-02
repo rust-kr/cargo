@@ -14,7 +14,7 @@
     * [패키지 레이아웃](guide/project-layout.md)
     * [Cargo.toml vs Cargo.lock](guide/cargo-toml-vs-cargo-lock.md)
     * [테스트](guide/tests.md)
-    * [지속적 통합](guide/continuous-integration.md)
+    * [지속적 통합(CI)](guide/continuous-integration.md)
     * [crates.io에 패키지 출시하기](reference/publishing.md)
     * [카고 홈](guide/cargo-home.md)
     * [빌드 성능 최적화하기](guide/build-performance.md)

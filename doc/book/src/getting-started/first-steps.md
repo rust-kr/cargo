@@ -2,7 +2,7 @@
 
 이 섹션에서는 `cargo` CLI 도구에 대해 간략하게 살펴봅니다. 카고가 새로운 [***패키지***][def-package]를 생성하고 패키지 내의 [***크레이트***][def-crate]를 컴파일하고, 컴파일된 프로그램을 실행할 수 있는 부분을 살펴볼 예정입니다.
 
-카고로 새 패키지를 생성하려면, `cargo new` 명령어를 실행해 주세요.
+카고로 새 패키지를 생성하려면, `cargo new` 명령어를 실행해 주세요:
 
 ```console
 $ cargo new hello_world
@@ -10,7 +10,7 @@ $ cargo new hello_world
 
 카고는 바이너리 프로그램을 생성하는 `--bin`을 기본값으로 사용합니다. 라이브러리를 만드려면 `--lib`를 대신 사용할 수 있습니다.
 
-카고가 어떤 파일을 생성하였는지 살펴보도록 합시다.
+카고가 어떤 파일을 생성하였는지 살펴보도록 합시다:
 
 ```console
 $ cd hello_world
@@ -23,7 +23,7 @@ $ tree .
 1 directory, 2 files
 ```
 
-이 정도가 첫발을 내딛기에 필요한 파일 전체입니다. 우선 `Cargo.toml`을 확인해 보도록 합시다.
+이 정도가 첫발을 내딛기에 필요한 파일 전체입니다. 우선 `Cargo.toml`을 확인해 보도록 합시다:
 
 ```toml
 [package]
@@ -44,21 +44,21 @@ fn main() {
 }
 ```
 
-카고가 "hello world" 프로그램을 생성해 주었습니다. 이 프로그램은 [***바이너리 크레이트<sup>(binary crate)</sup>***][def-crate]로도 알려져 있습니다. 이 파일을 컴파일해 보겠습니다.
+카고가 "hello world" 프로그램을 생성해 주었습니다. 이 프로그램은 [***바이너리 크레이트<sup>(binary crate)</sup>***][def-crate]로도 알려져 있습니다. 이 파일을 컴파일해 보겠습니다:
 
 ```console
 $ cargo build
    Compiling hello_world v0.1.0 (file:///path/to/package/hello_world)
 ```
 
-그리고 아래 명령어를 실행해 주세요.
+그리고 아래 명령어를 실행해 주세요:
 
 ```console
 $ ./target/debug/hello_world
 Hello, world!
 ```
 
-`cargo run` 명령어를 사용하여 컴파일하고 실행하는 것을 한 단계에 수행할 수도 있습니다.
+`cargo run` 명령어를 사용하여 컴파일하고 실행하는 것을 한 단계에 수행할 수도 있습니다:
 
 ```console
 $ cargo run

@@ -2,7 +2,7 @@
 
 ![카고 로고](images/Cargo-Logo-Small.png)
 
-카고<sup>(cargo)</sup>는 러스트의 [*패키지 매니저*][def-package-manager]입니다. 카고는 러스트 [패키지][def-package]의 의존성을 다운로드하고, 패키지를 컴파일하고, 배포 가능한 패키지를 생성하고, [crates.io]에 업로드합니다. crates.io는 러스트 커뮤니티의 [*패키지 레지스트리<sup>(registry)</sup>*][def-package-registry]입니다. GitHub를 통해 이 책에 기여할 수 있습니다.
+카고<sup>(Cargo)</sup>는 러스트의 [*패키지 매니저*][def-package-manager]입니다. 카고는 러스트 [패키지][def-package]의 의존성을 다운로드하고, 패키지를 컴파일하고, 배포 가능한 패키지를 생성하고, [crates.io]에 업로드합니다. crates.io는 러스트 커뮤니티의 [*패키지 레지스트리<sup>(registry)</sup>*][def-package-registry]입니다. 깃허브<sup>(GitHub)</sup>를 통해 이 책에 기여할 수 있습니다.
 
 ## 장 소개
 
