@@ -126,26 +126,23 @@ jobs:
 - 프로젝트가 감수할 수 있는 위험 수준
 - 지속적 통합 비용. 최대 병렬 실행<sup>(parallel runners)</sup> 수에 도달했을 때, 새로운 작업이 직렬화 되는 문제. <sup>(병렬적으로 동시에 실행되지 않음.)</sup>
 
-Some potential solutions include:
-- [Not checking in the `Cargo.lock`][why-have-cargolock-in-version-control]
-  - Depending on PR velocity, many versions may go untested
-  - This comes at the cost of determinism
-- Have a CI job verify the latest dependencies but mark it to "continue on failure"
-  - Depending on the CI service, failures might not be obvious
-  - Depending on PR velocity, may use more resources than necessary
-- Have a scheduled CI job to verify latest dependencies
-  - A hosted CI service may disable scheduled jobs for repositories that
-    haven't been touched in a while, affecting passively maintained packages
-  - Depending on the CI service, notifications might not be routed to people
-    who can act on the failure
-  - If not balanced with dependency publish rate, may not test enough versions
-    or may do redundant testing
-- Regularly update dependencies through PRs, like with [Dependabot] or [RenovateBot]
-  - Can isolate dependencies to their own PR or roll them up into a single PR
-  - Only uses the resources necessary
-  - Can configure the frequency to balance CI resources and coverage of dependency versions
+잠재적인 해결책에는 다음이 있습니다.
+- [`Cargo.lock`를 추적하지 않음][why-have-cargolock-in-version-control]
+  - 풀리퀘스트가 생성되는 빈도<sup>(PR velocity></sup>에 따라, 많은 버전들이 테스트되지 않을 수 있습니다.
+  - 빌드의 결정성<sup>(determinism)</sup>을 희생하여야 합니다.
+- 지속적 통합 작업이 최신 종속성을 검증하도록 하지만 실패하여도 계속 진행되도록 설정하기
+  - CI 서비스에 따라 어떤 서비스에서는 실패 여부를 파악하기 어려울 수 있습니다.
+  - 풀리퀘스트가 생성되는 빈도에 따라 필요 이상의 더 많은 리소스가 사용될 수도 있습니다.
+- 정기적으로 최신 버전의 종속성을 검증하는 지속적 통합 작업 설정하기
+  - 호스트형 지속적 통합 서비스의 경우 오랫 동안 방치되어 소극적으로 유지보수된 패키지에 대한 예약된 작업<sup>(schedule)</sup>을 비활성화할 수도 있습니다.
+  - 지속적 통합 서비스에 따라, 장애에 대응할 수 있는 사람들에게 알림이 전달되지 않을 수도 있습니다.
+  - 종속성 배포 주기와 조율하지 않으면, 충분히 많은 버전을 테스트할수 없을 수도 있고 불필요한 테스트를 수행할 수도 있습니다.
+- [Dependabot]이나 [RenovateBot]을 이용하는 등, 정기적으로 종속성을 풀리퀘스트를 통해 업데이트함
+  - PR 마다 종속성을 한정시키거나, 여러 종속성 업데이트를 하나의 풀리퀘스트로 처리할 수도 있습니다.
+  - 오직 필요한 리소스만 사용하게 됩니다.
+  - 지속적 통합의 리소스와 종속성 버전을 조율하도록 주기를 설정합니다. 
 
-An example CI job to verify latest dependencies, using GitHub Actions:
+다음은 깃허브 액션을 사용하여 종속성을 검증하는 지속적 통합 작업의 예시입니다.
 ```yaml
 jobs:
   latest_deps:
@@ -161,22 +158,20 @@ jobs:
       - run: cargo build --verbose
       - run: cargo test --verbose
 ```
-Notes:
-- [`CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS`](../reference/config.md#resolverincompatible-rust-versions) is set to ensure the [resolver](../reference/resolver.md) doesn't limit selected dependencies because of your project's [Rust version](../reference/rust-version.md).
+노트:
+- [`CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS`](../reference/config.md#resolverincompatible-rust-versions)는 [러스트 버전](../reference/rust-version.md)에 의해 [리졸버<sup>(종속성 해결기, resolver)</sup>](../reference/resolver.md)가 선택된 종속성을 제한하지 않는 것을 확실히 합니다.
 
-For projects with higher risks of per-platform or per-Rust version failures,
-more combinations may want to be tested.
+플랫폼별 혹은 러스트 버전별 실패가 발생할 위험이 높은 프로젝트의 경우, 더 많은 조합을 테스트하는 것이 바람직할 수도 있습니다.
 
-## Verifying `rust-version`
+## `rust-version` 검증하기
 
-When publishing packages that specify [`rust-version`](../reference/manifest.md#the-rust-version-field),
-it is important to verify the correctness of that field.
+[`rust-version`](../reference/manifest.md#the-rust-version-field)을 명시하는 패키지를 배포할 때, 해당 필드의 정확도를 검증하는 것이 중요합니다.
 
-Some third-party tools that can help with this include:
+아래 써드파티 도구들은 이러한 작업을 더 쉽게 할수 있도록 도와줍니다.
 - [`cargo-msrv`](https://crates.io/crates/cargo-msrv)
 - [`cargo-hack`](https://crates.io/crates/cargo-hack)
 
-An example of one way to do this, using GitHub Actions:
+다음은 깃허브 액션을 이용하여 해당 작업을 수행하는 예시입니다.
 ```yaml
 jobs:
   msrv:
@@ -186,17 +181,17 @@ jobs:
     - uses: taiki-e/install-action@cargo-hack
     - run: cargo hack check --rust-version --workspace --all-targets --ignore-private
 ```
-This tries to balance thoroughness with turnaround time:
-- A single platform is used as most projects are platform-agnostic, trusting platform-specific dependencies to verify their behavior.
-- `cargo check` is used as most issues contributors will run into are API availability and not behavior.
-- Unpublished packages are skipped as this assumes only consumers of the verified project, through a registry, will care about `rust-version`.
+이 스크립트는 철저한 검증과 실행 시간<sup>(turnaround time)</sup> 사이의 균형을 맞춥니다.
+- 대부분의 프로젝트가 플랫폼에 종속적인 것 처럼 최소 한 가지 플랫폼은 사용됩니다. 플랫폼에 특정된 종속성에 대한 검증을 해당 프로젝트에서 수행할 것으로 신뢰합니다.
+- `cargo check`는 기여자들이 겪게 될 대부분의 이슈들이 실행 동작<sup>(behavior)</sup>이 아니라 API의 사용 가능 여부<sup>(availability)</sup>일 것으로 가정합니다.
+- 패키지의 `rust-version`에 관심을 갖는 주체가 레지스트리를 통한 검증된 프로젝트의 소비자 뿐이라고 가정하므로, 아직 배포되지 않은 패키지는 검증 대상에서 제외합니다.
 
-## Checking for warnings
+## 경고 확인하기
 
-Customarily, projects want to be "warnings clean" on official branches while being lax for local development.
-[`build.warnings = "deny"`] can be used to fail a CI job if warnings are present.
+일반적으로, 많은 프로젝트들이 로컬 개발 환경에서는 엄격하지 않으면서도, 공식 브랜치에서는 "경고 없는 깔끔한 상태"를 선호합니다.
+[`build.warnings = "deny"`] 를 사용하여 경고가 존재할 때 지속적 통합 작업을 실패시킬 수 있습니다.
 
-An example CI job to check for warnings using GitHub Actions:
+다음은 깃허브 액션을 통해 경고를 확인하는 지속적 통합 작업의 예시입니다.
 ```yaml
 jobs:
   warnings:
@@ -210,17 +205,17 @@ jobs:
       - run: cargo clippy --all-targets --all-features --keep-going
 ```
 
-Considerations:
-- CI can fail due to new toolchain versions because there are limited compatibility guarantees around warnings.
-  Consider pinning the toolchain version with an automated job that creates a PR to upgrade the toolchain on new releases.
-- Balance between exhaustiveness and turnaround time in selecting the combinations of platforms, features, and package/build-target combinations to check
-- Some CI systems have direct integration for reporting lints, e.g. using [`clippy-sarif`] with GitHub
+고려하면 좋은 점:
+- 지속적 통합 작업이 새로운 툴체인<sup>(toolchain)</sup> 버전의 도입으로 실패할 수도 있습니다. 경고를 고려할 떄는, 호환성에 대한 보장이 제한적이기 떄문입니다.
+  툴체인을 출시 시점마다 업그레이드하는 풀리퀘스트를 생성할 수 있도록 자동화된 작업을 툴체인 버전을 고정해 두는 것을 고려해 보세요.
+- 플랫폼과 기능<sup>(features)</sup>의 조합, 패키지/빌드 타겟의 조합을 선택하는 것에 대해 <sup>(하나도 빠뜨리지 않는)</sup>철저함과 실행 시간 사이의 균형을 맞춰보세요.
+- 어떤 지속적 통합 시스템들은 예를 들어 [`clippy-sarif`]를 깃허브에서 사용하는 것 처럼 린트<sup>(lint)</sup> 결과을 제보하는 직접적인 통합 기능을 갖추고 있기도 합니다.
 
-## Ensuring the lockfile is updated
+## lockfile이 업데이트 되었는지 확인하기
 
-Having a stale lockfile negates the [benefits of committing a lockfile][why-have-cargolock-in-version-control].
+오래된 lockfile을 그대로 가지고 있으면 [lockfile를 커밋함으로써 얻을 수 있는 이점][benefits of committing a lockfile][why-have-cargolock-in-version-control]이 사라집니다.
 
-An example CI job to check for stale lockfiles using GitHub Actions:
+다음은 깃허브 액션을 이용하여 오래된 lockfile을 확인하는 예시입니다.
 ```yaml
 jobs:
   lockfile:
