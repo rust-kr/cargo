@@ -16,6 +16,6 @@ $ cargo build
    Compiling regex v1.5.0 (file:///path/to/package/regex)
 ```
 
-실행하면 패키지와 함께 종속성을 모두 가져오고 빌드할 것입니다.
+실행하면 패키지와 함께 의존성을 모두 가져오고 빌드할 것입니다.
 
 [def-package]:  ../appendix/glossary.md#package  '"package" (glossary entry)'

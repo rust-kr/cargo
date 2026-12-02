@@ -10,7 +10,7 @@
     * [왜 카고가 존재하는가](guide/why-cargo-exists.md)
     * [새 패키지 생성하기](guide/creating-a-new-project.md)
     * [기존 카고 패키지에 기여하기](guide/working-on-an-existing-project.md)
-    * [종속성](guide/dependencies.md)
+    * [의존성](guide/dependencies.md)
     * [패키지 레이아웃](guide/project-layout.md)
     * [Cargo.toml vs Cargo.lock](guide/cargo-toml-vs-cargo-lock.md)
     * [테스트](guide/tests.md)

@@ -1,12 +1,12 @@
-# 종속성
+# 의존성
 
-[crates.io]에 호스트된 라이브러리를 종속성으로 사용하려면, `Cargo.toml`에 해당 종속성을 추가해 주세요.
+[crates.io]에 호스트된 라이브러리를 의존성으로 사용하려면, `Cargo.toml`에 해당 의존성을 추가해 주세요.
 
 [crates.io]: https://crates.io/
 
-## 종속성 추가하기
+## 의존성 추가하기
 
-`Cargo.tml`이 `[dependencies]` 섹션을 아직 가지고 있지 않다면 추가하고, 그다음 원하는 [크레이트][def-crate]의 이름과 버전을 나열해 보세요. 이 예제는 `time` 크레이트를 종속성으로 추가합니다.
+`Cargo.tml`이 `[dependencies]` 섹션을 아직 가지고 있지 않다면 추가하고, 그다음 원하는 [크레이트][def-crate]의 이름과 버전을 나열해 보세요. 이 예제는 `time` 크레이트를 의존성으로 추가합니다.
 
 ```toml
 [dependencies]
@@ -17,7 +17,7 @@ time = "0.1.12"
 
 [SemVer]: https://semver.org
 
-`regex` 크레이트도 종속성으로 추가하려는 경우, 목록에 있는 모든 크레이트마다 `[dependencies]`를 추가할 필요가 없습니다. 다음 예제는 `time`과 `regex` 크레이트를 의존성으로 추가한 `Cargo.toml` 파일 전체의 모습입니다.
+`regex` 크레이트도 의존성으로 추가하려는 경우, 목록에 있는 모든 크레이트마다 `[dependencies]`를 추가할 필요가 없습니다. 다음 예제는 `time`과 `regex` 크레이트를 의존성으로 추가한 `Cargo.toml` 파일 전체의 모습입니다.
 
 ```toml
 [package]
@@ -30,7 +30,7 @@ time = "0.1.12"
 regex = "0.1.41"
 ```
 
-`cargo build`를 재실행하면 카고가 새 종속성과 종속성들이 의존하는 종속성들을 모두 가져올 것입니다. 가져온 종속성들은 컴파일되고, `Cargo.lock`이 업데이트됩니다.
+`cargo build`를 재실행하면 카고가 새 의존성과 의존성들이 의존하는 의존성들을 모두 가져올 것입니다. 가져온 의존성들은 컴파일되고, `Cargo.lock`이 업데이트됩니다.
 
 ```console
 $ cargo build
@@ -50,7 +50,7 @@ $ cargo build
      Compiling hello_world v0.1.0 (file:///path/to/package/hello_world)
 ```
 
-`Cargo.lock`에는 이러한 모든 종속성에 대해 어떤 리비전<sup>(revision)</sup>이 적용되었는지에 대한 정확한 정보가 담겨 있습니다.
+`Cargo.lock`에는 이러한 모든 의존성에 대해 어떤 리비전<sup>(revision)</sup>이 적용되었는지에 대한 정확한 정보가 담겨 있습니다.
 
 이제 `regex` 크레이트가 업데이트되면, `cargo update`를 실행하기로 결정하기 전까지 동일한 리비전을 빌드하게 되는 것입니다.
 

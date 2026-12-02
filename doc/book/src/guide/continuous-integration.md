@@ -116,9 +116,9 @@ jobs:
 
 불안정한 테스트<sup>(flaky test)</sup> 감지, 캐싱, 빌드 결과물<sup>(artifact)</sup> 관리 등, 더 복잡한 파이프라인<sup>(pipeline)</sup>을 실행하려면 [CircleCI 구성 참조 문서](https://circleci.com/docs/configuration-reference/)를 참고해 주세요.
 
-## 최신 종속성 검증하기
+## 최신 의존성 검증하기
 
-`Cargo.toml`에 [종속성을 지정할](../reference/specifying-dependencies.md) 때, 보통 종속성이 여러 버전 범위와 일치하도록 설정됩니다. 모든 버전 조합을 하나도 빠짐 없이<sup>(exhaustively)</sup> 테스트하느 것은 매우 어렵습니다. 최소한 최신 버전의 종속성만 확인함으로써, [`cargo add`]나 [`cargo install`]를 실행한 유저의 환경에서 테스트할 수 있습니다.
+`Cargo.toml`에 [의존성을 지정할](../reference/specifying-dependencies.md) 때, 보통 의존성이 여러 버전 범위와 일치하도록 설정됩니다. 모든 버전 조합을 하나도 빠짐 없이<sup>(exhaustively)</sup> 테스트하느 것은 매우 어렵습니다. 최소한 최신 버전의 의존성만 확인함으로써, [`cargo add`]나 [`cargo install`]를 실행한 유저의 환경에서 테스트할 수 있습니다.
 
 최신 버전을 테스트 할 때 고려할 만한 사항에는 다음이 있습니다.
 - 로컬 개발이나 지속적 통합에 영향을 미칠 수 있는 외부적 요인 최소화하기
@@ -130,19 +130,19 @@ jobs:
 - [`Cargo.lock`를 추적하지 않음][why-have-cargolock-in-version-control]
   - 풀리퀘스트가 생성되는 빈도<sup>(PR velocity></sup>에 따라, 많은 버전들이 테스트되지 않을 수 있습니다.
   - 빌드의 결정성<sup>(determinism)</sup>을 희생하여야 합니다.
-- 지속적 통합 작업이 최신 종속성을 검증하도록 하지만 실패하여도 계속 진행되도록 설정하기
+- 지속적 통합 작업이 최신 의존성을 검증하도록 하지만 실패하여도 계속 진행되도록 설정하기
   - CI 서비스에 따라 어떤 서비스에서는 실패 여부를 파악하기 어려울 수 있습니다.
   - 풀리퀘스트가 생성되는 빈도에 따라 필요 이상의 더 많은 리소스가 사용될 수도 있습니다.
-- 정기적으로 최신 버전의 종속성을 검증하는 지속적 통합 작업 설정하기
+- 정기적으로 최신 버전의 의존성을 검증하는 지속적 통합 작업 설정하기
   - 호스트형 지속적 통합 서비스의 경우 오랫 동안 방치되어 소극적으로 유지보수된 패키지에 대한 예약된 작업<sup>(schedule)</sup>을 비활성화할 수도 있습니다.
   - 지속적 통합 서비스에 따라, 장애에 대응할 수 있는 사람들에게 알림이 전달되지 않을 수도 있습니다.
-  - 종속성 배포 주기와 조율하지 않으면, 충분히 많은 버전을 테스트할수 없을 수도 있고 불필요한 테스트를 수행할 수도 있습니다.
-- [Dependabot]이나 [RenovateBot]을 이용하는 등, 정기적으로 종속성을 풀리퀘스트를 통해 업데이트함
-  - PR 마다 종속성을 한정시키거나, 여러 종속성 업데이트를 하나의 풀리퀘스트로 처리할 수도 있습니다.
+  - 의존성 배포 주기와 조율하지 않으면, 충분히 많은 버전을 테스트할수 없을 수도 있고 불필요한 테스트를 수행할 수도 있습니다.
+- [Dependabot]이나 [RenovateBot]을 이용하는 등, 정기적으로 의존성을 풀리퀘스트를 통해 업데이트함
+  - PR 마다 의존성을 한정시키거나, 여러 의존성 업데이트를 하나의 풀리퀘스트로 처리할 수도 있습니다.
   - 오직 필요한 리소스만 사용하게 됩니다.
-  - 지속적 통합의 리소스와 종속성 버전을 조율하도록 주기를 설정합니다. 
+  - 지속적 통합의 리소스와 의존성 버전을 조율하도록 주기를 설정합니다.
 
-다음은 깃허브 액션을 사용하여 종속성을 검증하는 지속적 통합 작업의 예시입니다.
+다음은 깃허브 액션을 사용하여 의존성을 검증하는 지속적 통합 작업의 예시입니다.
 ```yaml
 jobs:
   latest_deps:
@@ -159,7 +159,7 @@ jobs:
       - run: cargo test --verbose
 ```
 노트:
-- [`CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS`](../reference/config.md#resolverincompatible-rust-versions)는 [러스트 버전](../reference/rust-version.md)에 의해 [리졸버<sup>(종속성 해결기, resolver)</sup>](../reference/resolver.md)가 선택된 종속성을 제한하지 않는 것을 확실히 합니다.
+- [`CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS`](../reference/config.md#resolverincompatible-rust-versions)는 [러스트 버전](../reference/rust-version.md)에 의해 [리졸버<sup>(의존성 해결기, resolver)</sup>](../reference/resolver.md)가 선택된 의존성을 제한하지 않는 것을 확실히 합니다.
 
 플랫폼별 혹은 러스트 버전별 실패가 발생할 위험이 높은 프로젝트의 경우, 더 많은 조합을 테스트하는 것이 바람직할 수도 있습니다.
 
@@ -182,7 +182,7 @@ jobs:
     - run: cargo hack check --rust-version --workspace --all-targets --ignore-private
 ```
 이 스크립트는 철저한 검증과 실행 시간<sup>(turnaround time)</sup> 사이의 균형을 맞춥니다.
-- 대부분의 프로젝트가 플랫폼에 종속적인 것 처럼 최소 한 가지 플랫폼은 사용됩니다. 플랫폼에 특정된 종속성에 대한 검증을 해당 프로젝트에서 수행할 것으로 신뢰합니다.
+- 대부분의 프로젝트가 플랫폼에 종속적인 것 처럼 최소 한 가지 플랫폼은 사용됩니다. 플랫폼에 특정된 의존성에 대한 검증을 해당 프로젝트에서 수행할 것으로 신뢰합니다.
 - `cargo check`는 기여자들이 겪게 될 대부분의 이슈들이 실행 동작<sup>(behavior)</sup>이 아니라 API의 사용 가능 여부<sup>(availability)</sup>일 것으로 가정합니다.
 - 패키지의 `rust-version`에 관심을 갖는 주체가 레지스트리를 통한 검증된 프로젝트의 소비자 뿐이라고 가정하므로, 아직 배포되지 않은 패키지는 검증 대상에서 제외합니다.
 
