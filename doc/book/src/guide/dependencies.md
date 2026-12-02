@@ -13,10 +13,6 @@
 time = "0.1.12"
 ```
 
-The version string is a [SemVer] version requirement. The [specifying
-dependencies](../reference/specifying-dependencies.md) docs have more information about
-the options you have here.
-
 여기서 사용되는 버전 문자열은 [SemVer] 버전 요구 사항입니다. 여기서 사용할 수 있는 옵션에 대해 [의존성 지정하기](../reference/specifying-dependencies.md) 섹션에서 더 자세히 읽어 볼 수 있습니다.
 
 [SemVer]: https://semver.org
