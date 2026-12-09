@@ -84,66 +84,50 @@ include = [
 ]
 ```
 
-## Uploading the crate
+## 크레이트 업로드하기
 
-When you are ready to publish, use the [`cargo publish`] command
-to upload to [crates.io]:
+배포할 준비가 되었다면 [`cargo publish`] 명령어를 사용하여 [crates.io]에 크레이트를 업로드해 보세요:
 
 ```console
 $ cargo publish
 ```
 
-And that’s it, you’ve now published your first crate!
+이게 전부입니다! 이재 여러분의 첫 크레이트가 올라왔습니다!
 
-## Publishing a new version of an existing crate
+## 기존 크레이트의 새 버전 배포하기
 
-In order to release a new version, change [the `version` value](manifest.md#the-version-field) specified in your `Cargo.toml` manifest.
-Keep in mind [the SemVer rules](semver.md) which provide guidelines on what is a compatible change.
-Then run [`cargo publish`] as described above to upload the new version.
+새 버전을 릴리즈하기 위해 `Cargo.toml`에 명시된 [`version` 값](manifest.md#the-version-field)을 변경해 주세요. [SemVer 규칙](semver.md)이 적용된다는 점을 명심해 주세요. SemVer 규칙은 어떤 것이 호환되는 버전인지에 대한 가이드라인을 제공합니다. 그다음 위에서 설명한 대로 새로운 버전을 배포하기 위해 [`cargo publish`]를 실행해 주세요.
 
 > [!TIP]
-> Consider the full release process and automate what you can.
+> 전체 릴리즈 과정에 대해 생각해 보고 자동화할 수 있는 부분을 자동화해 보세요.
 >
-> Each version should include:
-> - A changelog entry, preferably [manually curated](https://keepachangelog.com/en/1.0.0/) though a generated one is better than nothing
-> - A [git tag](https://git-scm.com/book/en/v2/Git-Basics-Tagging) pointing to the published commit
+> 각 버전은 다음 내용을 담고 있어야 합니다:
+> - 가급적 [수동으로 정리된](https://keepachangelog.com/en/1.0.0/) 변경 이력<sup>(changelog)</sup> 항목. 그래도 아무것도 없는 것보단 AI로 생성한 것이 더 낫습니다.
+> 배포된 커밋을 가리키는 [Git 태그<sup>(tag)</sup>](https://git-scm.com/book/en/v2/Git-Basics-Tagging)
 >
-> Examples of third-party tools that are representative of different workflows include (in alphabetical order):
+> 다양한 워크플로우를 대표하는 써드 파티 도구의 예시는 다음과 같습니다(알파벳순):
 > - [cargo-release](https://crates.io/crates/cargo-release)
 > - [cargo-smart-release](https://crates.io/crates/cargo-smart-release)
 > - [release-plz](https://crates.io/crates/release-plz)
 >
-> For more, see [crates.io](https://crates.io/search?q=cargo%20release).
+> 더 자세한 내용은 [crates.io](https://crates.io/search?q=cargo%20release)를 참고해 주세요.
 
-## Managing a crates.io-based crate
+## crates.io 기반 크레이트 관리하기
 
-Management of crates is primarily done through the command line `cargo` tool
-rather than the [crates.io] web interface. For this, there are a few subcommands
-to manage a crate.
+크레이트 관리는 주로 [crates.io] 웹 인터페이스보다 CLI 도구인 `cargo`를 통해 이루어집니다. 이를 위해 카고는 크레이트를 관리할 수 있는 몇 가지 하위 명령어를 제공합니다.
 
 ### `cargo yank`
 
-Occasions may arise where you publish a version of a crate that actually ends up
-being broken for one reason or another (syntax error, forgot to include a file,
-etc.). For situations such as this, Cargo supports a “yank” of a version of a
-crate.
+크레이트를 배포할 때 이런저런 이유로(문법 오류, 파일의 누락 등)으로 해당 버전이 망가지는<sup>(broken)</sup> 경우가 발생할 수 있습니다. 이런 상황에서 사용할 수 있도록, 카고는 크레이트를 "끌어내는<sup>(yank)</sup>" 기능을 지원합니다.
 
 ```console
 $ cargo yank --version 1.0.1
 $ cargo yank --version 1.0.1 --undo
 ```
 
-A yank **does not** delete any code. This feature is not intended for deleting
-accidentally uploaded secrets, for example. If that happens, you must reset
-those secrets immediately.
+끌어내기는 그 어떤 코드도 삭제하지 **않습니다*. 이 기능은 예를 들어 실수로 업로드된 시크릿을 지우는 등의 작업을 수행하도록 의도된 기능이 아닙니다. 그런 일이 발생하였다면, 해당 시크릿을 당장 재설정하여야 합니다.
 
-The semantics of a yanked version are that no new dependencies can be created
-against that version, but all existing dependencies continue to work. One of the
-major goals of [crates.io] is to act as a permanent archive of crates that does
-not change over time, and allowing deletion of a version would go against this
-goal. Essentially a yank means that all packages with a `Cargo.lock` will not
-break, while any future `Cargo.lock` files generated will not list the yanked
-version.
+끌어내진 버전은 새로운 의존성의 대상으로 지정될 수는 없지만, 기존 의존성은 계속 작동하게 됩니다. [crates.io]의 주요 목표 중 하나는 시간이 지나도 불변하는 영구적인 저장소<sup>(archive)</sup> 역할을 하는 것입니다. 따라서 특정 버전의 삭제를 허용하는 것은 이러한 목표에 어긋납니다. 본질적으로 패키지를 끌어낸다는 것은 `Cargo.lock` 파일을 사용하는 모든 패키지가 망가지지 않고, 앞으로 새롭게 생성되는 `Cargo.lock` 파일에는 끌어내려진 버전이 포함되지 않는 것을 의미합니다.
 
 ### `cargo owner`
 
