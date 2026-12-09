@@ -1,103 +1,69 @@
-# Publishing on crates.io
+# crates.io에 패키지 출시하기
 
-Once you've got a library that you'd like to share with the world, it's time to
-publish it on [crates.io]! Publishing a crate is when a specific
-version is uploaded to be hosted on [crates.io].
+세상으로 공유해 보고 싶은 라이브러리가 생겼다면, [crates.io]에 출시해 볼 시간입니다! 크레이트를 배포한다는 것은 특정 버전의 크레이트를 [crates.io]에 업로드하여 호스팅하는 것을 의미합니다.
 
-Take care when publishing a crate, because a publish is
-[generally permanent](https://crates.io/policies#package-ownership).
-The version can never be overwritten, and the code cannot be deleted. There is
-no limit to the number of versions which can be published, however.
+크레이트를 출시할 때는 주의해야 합니다. 출시는 [일반적으로 보통 영구적](https://crates.io/policies#package-ownership)이기 때문입니다. 한 번 출시된 버전은 절대 덮어쓸 수 없으며, 코드 또한 삭제할 수 없습니다. 하지만 배포될 수 있는 버전의 개수에는 제한이 없습니다.
 
-## Before your first publish
+## 첫 출시 전 단계
 
-First things first, you’ll need an account on [crates.io] to acquire
-an API token. To do so, [visit the home page][crates.io] and log in via a GitHub
-account (required for now). You will also need to provide and verify your email
-address on the [Account Settings](https://crates.io/settings/profile) page. Once
-that is done [create an API token](https://crates.io/settings/tokens), make sure
-you copy it. Once you leave the page you will not be able to see it again.
+우선 API 토큰을 발급받으려면 [crates.io] 계정이 필요합니다. 계정을 만들려면 [홈페이지][crates.io]를 방문하여 깃허브를 통해 로그인합니다. (현재는 깃허브 계정이 필수입니다.) 또한 [계정 설정](https://crates.io/settings/profile) 페이지에서 이메일 주소를 등록하고 인증해야 합니다. 이 과정이 완료되었다면 [API 토큰을 생성](https://crates.io/settings/tokens)하고 복사합니다. 페이지를 한 번 나오면 해당 토큰을 다시는 볼 수 없게 됩니다.
 
-Then run the [`cargo login`] command.
+그다음 [`cargo login`] 명령어를 실행해 주세요.
 
 ```console
 $ cargo login
 ```
 
-Then at the prompt put in the token specified.
+그다음으로는 앞서 말했던 토큰을 입력합니다.
 ```console
 please paste the API Token found on https://crates.io/me below
 abcdefghijklmnopqrstuvwxyz012345
 ```
 
-This command will inform Cargo of your API token and store it locally in your
-`~/.cargo/credentials.toml`. Note that this token is a **secret** and should not be
-shared with anyone else. If it leaks for any reason, you should revoke it
-immediately.
+이 명령어는 카고에 API 토큰을 알려 주고 로컬 머신의 `~/.cargo/credentials.toml` 파일에 해당 토큰을 저장합니다. 토큰은 **비밀 정보<sup>(secret)</sup>**이므로 그 누구와도 공유해서는 안 된다는 점을 명심해 주세요. 어떠한 이유로든 유출되었다면, 즉시 해당 토큰을 폐기<sup>(revoke)</sup>해야 합니다.
 
 > [!NOTE]
-> The [`cargo logout`] command can be used to remove the token from
-> `credentials.toml`. This can be useful if you no longer need it stored on
-> the local machine.
+> [`cargo logout`] 명령어가 `credentials.toml` 파일로부터 토큰을 삭제하는 데 사용될 수 있습니다. 더 이상 로컬 머신에 토큰이 필요하지 않을 때 유용할 수 있는 기능입니다.
 
-## Before publishing a new crate
+## 새 크레이트를 배포하기 전에
 
-Keep in mind that crate names on [crates.io] are allocated on a first-come-first-serve
-basis. Once a crate name is taken, it cannot be used for another crate.
+[crates.io]에서 크레이트의 이름은 선착순으로 할당<sup>(first-come-first-serve)</sup>된다는 점을 명심해 주세요. 한 번 이름이 사용된다면 이 이름은 다른 크레이트에서 사용할 수 없습니다.
 
-Check out the [metadata you can specify](manifest.md) in `Cargo.toml` to
-ensure your crate can be discovered more easily! Before publishing, make sure
-you have filled out the following fields:
+여러분의 크레이트가 더 쉽게 검색되고 찾아질 수 있도록 `Cargo.toml`의 [여러분이 지정할 수 있는 메타데이터](manifest.md)를 확인해 보세요! 배포하기 전에, 다음 필드를 채워 놓았는지 확인해 주세요:
 
-- [`license` or `license-file`]
+- [`license` 또는 `license-file`][`license` or `license-file`]
 - [`description`]
 - [`homepage`]
 - [`repository`]
 - [`readme`]
 
-It would also be a good idea to include some [`keywords`] and [`categories`],
-though they are not required.
+필수 사항은 아니지만 [`keywords`]와 [`categories`]를 포함하는 것도 좋습니다.
 
-If you are publishing a library, you may also want to consult the [Rust API
-Guidelines].
+라이브러리를 배포한다면, [러스트 API 가이드라인][Rust API Guidelines]를 참고하면 좋습니다.
 
-### Packaging a crate
+### 크레이트 패키징하기
 
-The next step is to package up your crate and upload it to [crates.io]. For
-this we’ll use the [`cargo publish`] subcommand. This command performs the following
-steps:
+다음 단계로는 크레이트를 패키징하고 [crates.io]에 업로드하는 것이 있습니다. 이 단계를 위해 [`cargo publish`] 하위 명령어<sup>(subcommand)</sup>를 사용할 예정입니다. 이 명령어는 다음 단계들을 수행합니다:
 
-1. Perform some verification checks on your package.
-2. Compress your source code into a `.crate` file.
-3. Extract the `.crate` file into a temporary directory and verify that it
-   compiles.
-4. Upload the `.crate` file to [crates.io].
-5. The registry will perform some additional checks on the uploaded package
-   before adding it.
+1. 패키지에 대해 몇 가지 검증 작업을 수행합니다.
+2. 소스 코드를 `.crate` 파일로 압축합니다.
+3. `.crate` 파일을 임시 디렉토리에서 압축 해체하고 컴파일되는지 확인합니다.
+4. `.crate` 파일을 [crates.io]에 업로드합니다.
+5. 레지스트리가 업로드된 패키지를 등록하기 전에 몇 가지 추가 검증 작업을 수행합니다.
 
-It is recommended that you first run `cargo publish --dry-run` (or [`cargo
-package`] which is equivalent) to ensure there aren't any warnings or errors
-before publishing. This will perform the first three steps listed above.
+크레이트를 배포하기 전에 경고나 오류가 없는지 확인하기 위해 `cargo publish --dry-run` (혹은 동일한 작업을 수행하는 [`cargo package`])를 실행하는 것이 권장됩니다. 이 명령어는 위에 나열된 단계 중 첫 세 단계를 수행합니다.
 
 ```console
 $ cargo publish --dry-run
 ```
 
-You can inspect the generated `.crate` file in the `target/package` directory.
-[crates.io] currently has a 10MB size limit on the `.crate` file. You may want
-to check the size of the `.crate` file to ensure you didn't accidentally
-package up large assets that are not required to build your package, such as
-test data, website documentation, or code generation. You can check which
-files are included with the following command:
+생성된 `.crate` 파일은 `target/package` 디렉토리에서 확인할 수 있습니다. 현재 [crates.io]는 `.crate` 파일에 대해 10MB의 파일 크기 제한을 두고 있습니다. 테스트 데이터, 웹사이트 문서, 코드 생성 관련 파일들 등 패키지를 빌드하는 데 필요하지 않은 대용량 에셋이 실수로 패키지에 포함되지는 않았는지 확인하기 위해 `.crate` 파일의 크기를 확인하는 것이 좋을 수도 있습니다. 다음 명령어를 통해 어떤 파일들이 포함되는지 확인할 수 있습니다:
 
 ```console
 $ cargo package --list
 ```
 
-Cargo will automatically ignore files ignored by your version control system
-when packaging, but if you want to specify an extra set of files to ignore you
-can use the [`exclude` key](manifest.md#the-exclude-and-include-fields) in the
-manifest:
+카고는 자동으로 버전 관리 시스템에 의해 무시되는 파일들을 무시합니다. 하지만 추가로 무시할 파일들을 지정하고 싶다면 매니페스트의 [`exclude` 키](manifest.md#the-exclude-and-include-fields)를 사용할 수도 있습니다.
 
 ```toml
 [package]
@@ -108,8 +74,7 @@ exclude = [
 ]
 ```
 
-If you’d rather explicitly list the files to include, Cargo also supports an
-[`include` key](manifest.md#the-exclude-and-include-fields), which if set, overrides the `exclude` key:
+포함할 파일들을 명시적으로 나열하는 방식을 선호한다면, 카고는 [`include` 키](manifest.md#the-exclude-and-include-fields)도 지원합니다. `include` 키를 설정하면 기존의 `exclude` 키 설정은 무시됩니다:
 
 ```toml
 [package]
