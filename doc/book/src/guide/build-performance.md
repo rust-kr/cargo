@@ -1,31 +1,31 @@
-# Optimizing Build Performance
+# 빌드 성능 최적화하기
 
-Cargo configuration options and source code organization patterns can help improve build performance, by prioritizing it over other aspects which may not be as important for your circumstances.
+카고 설정 옵션과 소스 코드 구성 방식은 사용자의 상황에 따라 중요하지 않을 수도 있는 다른 요소들보다 우선순위를 앞으로 당김으로써 빌드 성능을 향상시킬 수 있습니다.
 
-Same as when optimizing runtime performance, be sure to measure these changes against the workflows you actually care about, as we provide general guidelines and your circumstances may be different, it is possible that some of these approaches might actually make build performance worse for your use-case.
+런타임 성능을 최적화할 때와 마찬가지로, 이러한 변화들을 실제로 중요하게 여기는 워크플로우를 기준으로 성능 검증을 해 주세요. 여기서 제공하는 내용이 일반적인 가이드라인이고 각자의 상황이 다를 수도 있기 때문에, 이러한 접근 방식 중 일부는 실제 사용 사례<sup>(use-case)</sup>에서 빌드 성능을 오히려 저하시킬 수도 있습니다.
 
-Example workflows to consider include:
-- Compiler feedback as you develop (`cargo check` after making a code change)
-- Test feedback as you develop (`cargo test` after making a code change)
-- CI builds
+고려할 만한 워크플로우의 예시는 다음과 같습니다:
+- 개발 중 컴파일러 피드백 확인 (코드 변경 사항 적용 이후 `cargo check` 실행하기)
+- 개발 중 테스트 확인 (코드 변경 사항 적용 이후 `cargo test` 실행하기)
+- CI 빌드
 
-## Cargo and Compiler Configuration
+## 카고와 컴파일러 설정
 
-Cargo uses configuration defaults that try to balance several aspects, including debuggability, runtime performance, build performance, binary size and others. This section describes several approaches for changing these defaults that should be designed to maximize build performance.
+카고는 디버깅, 런타임 성능, 빌드 성능, 바이너리 크기 등 여러 요소 간의 균형을 맞추도록 설계된 기본 설정을 사용합니다. 이 섹션에서는 빌드 성능을 극대화하기 위해 고안된 이러한 기본 설정을 변경하는 여러 가지 방법을 다룹니다.
 
-Common locations to override defaults are:
-- [`Cargo.toml` manifest](../reference/profiles.md)
-  - Available to all developers contributing to your project
-  - Limited in what configuration is supported (see [#12738](https://github.com/rust-lang/cargo/issues/12738) for expanding this)
-- [`$WORKSPACE_ROOT/.cargo/config.toml` configuration file](../reference/config.md)
-  - Available to all developers contributing to your project
-  - Unlike `Cargo.toml`, this is sensitive to what directory you invoke `cargo` from (see [#2930](https://github.com/rust-lang/cargo/issues/2930))
-- [`$CARGO_HOME/.cargo/config.toml` configuration file](../reference/config.md)
-  - For a developer to control the defaults for their development
+기본 설정을 오버라이드<sup>(override)</sup>하는데 사용되는 경로는 다음과 같습니다:
+- [`Cargo.toml` 매니페스트](../reference/profiles.md)
+  - 프로젝트에 기여하는 모든 개발자가 변경할 수 있음
+  - 지원되는 설정 항목이 제한적임 (지원 항목 확장에 대해서는 [#12738](https://github.com/rust-lang/cargo/issues/12738)를 참고해 주세요.)
+- [`$WORKSPACE_ROOT/.cargo/config.toml` 설정 파일](../reference/config.md)
+  - 프로젝트에 기여하는 모든 개발자가 변경할 수 있음
+  - `Cargo.toml`과 다르게, `cargo`를 어느 디렉토리에서 실행했는지에 따라 설정의 적용 여부가 달라짐 ([#2930](https://github.com/rust-lang/cargo/issues/2930)를 참고해 주세요.)
+- [`$CARGO_HOME/.cargo/config.toml` 설정 파일](../reference/config.md)
+  - 개발자가 자신의 개발 환경에 대한 기본 설정을 제어하는데 사용할 수 있음
 
-### Reduce amount of generated debug information
+### 생성되는 디버그 정보의 양 줄이기
 
-Recommendation: Add to your `Cargo.toml` or `.cargo/config.toml`:
+권장 사항: `Cargo.toml`이나 `.cargo/config.toml`에 다음 내용을 추가하세요.
 
 ```toml
 [profile.dev]
@@ -35,42 +35,42 @@ debug = "line-tables-only"
 debug = false
 ```
 
-This will:
-- Change the [`dev` profile](../reference/profiles.md#dev) (default for development commands) to:
-  - Limit [debug information](../reference/profiles.md#debug) for workspace members to what is needed for useful panic backtraces
-  - Avoid generating any debug information for dependencies
+이 내용은 다음과 같은 동작을 유발합니다:
+- (개발 명령어에 기본값인) [`dev` 프로필](../reference/profiles.md#dev)을 다음으로 변경합니다:
+  - 워크스페이스 멤버에 대한 [디버그 정보](../reference/profiles.md#debug)를 유용한 패닉 백트레이스를 얻는 수준으로 제한함
+  - 의존성에 대한 디버그 정보를 생성하지 않음
 
-Trade-offs:
-- ✅ Faster code generation (`cargo build`)
-- ✅ Faster link times
-- ✅ Smaller disk usage of the `target` directory
-- ❌ Requires a full rebuild with [`--profile debug`](../reference/profiles.md#debug-profile) to have a high-quality debugger experience
+따라오는 장단점<sup>(trade-offs)</sup>:
+- ✅ 더 빠른 코드 생성 (`cargo build`)
+- ✅ 더 빠른 링크 시간
+- ✅ `target` 디렉토리가 더 작은 공간을 사용함
+- ❌ 고품질의 디버그 경험을 위해서는 [`--profile debug`](../reference/profiles.md#debug-profile)를 통한 전체 재빌드가 요구됨
 
-### Use an alternative codegen backend
+### 대안적인 코드 생성<sup>(codegen)</sup> 백엔드 사용하기
 
-Recommendation:
+권장 사항:
 
-- Install the Cranelift codegen backend rustup component
+- Cranelift 코드 생성 백엔드의 rustup 컴포넌트 설치
     ```console
     $ rustup component add rustc-codegen-cranelift-preview --toolchain nightly
     ```
-- Add to your `Cargo.toml` or `.cargo/config.toml`:
+- `Cargo.toml` 이나 `.cargo/config.toml`에 추가:
     ```toml
     [profile.dev]
     codegen-backend = "cranelift"
     ```
-- Run Cargo with `-Z codegen-backend` or enable the [`codegen-backend`](../reference/unstable.md#codegen-backend) feature in `.cargo/config.toml`.
-  - This is required because this is currently an unstable feature.
+- 카고를 `-Z codegen-backend` 인자와 함께 실행하거나 [`codegen-backend`](../reference/unstable.md#codegen-backend) 기능을 `.cargo/config.toml`에서 켜 주세요.
+  - 현재 이 기능은 불안정한<sup>(unstable)</sup> 기능이므로 이 과정이 요구됩니다.
 
-This will change the [`dev` profile](../reference/profiles.md#dev) to use the [Cranelift codegen backend](https://github.com/rust-lang/rustc_codegen_cranelift) for generating machine code, instead of the default LLVM backend. The Cranelift backend should generate code faster than LLVM, which should result in improved build performance.
+이 설정은 기본 LLVM 백엔드 대신 [Cranelift 코드 생성 백엔드](https://github.com/rust-lang/rustc_codegen_cranelift)를 기계어를 생성할 때 사용하도록 [`dev` 프로필](../reference/profiles.md#dev)을 변경합니다. Cranelift 백엔드는 LLVM보다 빠르게 코드를 생성하고, 이를 통해 개선된 빌드 성능을 이끌어낼 수 있습니다.
 
-Trade-offs:
-- ✅ Faster code generation (`cargo build`)
-- ❌ **Requires using nightly Rust and an [unstable Cargo feature][codegen-backend-feature]**
-- ❌ Worse runtime performance of the generated code
-  - Speeds up build part of `cargo test`, but might increase its test execution part
-- ❌ Only available for [certain targets](https://github.com/rust-lang/rustc_codegen_cranelift?tab=readme-ov-file#platform-support)
-- ❌ Might not support all Rust features (e.g. unwinding)
+따라오는 장단점:
+- ✅ 더 빠른 코드 생성 (`cargo build`)
+- ❌ **나이틀리<sup>(nightly)</sup> 버전의 러스트와 [안정적이지 않은 카고 기능][codegen-backend-feature]이 요구됨**
+- ❌ 생성된 코드의 런타임 성능 저하
+  - `cargo test`의 빌드 부분을 빠르게 하긴 하지만, 실행 부분에 있어서는 빌드 시간이 늘어날 수 있음
+- ❌ [특정 타겟](https://github.com/rust-lang/rustc_codegen_cranelift?tab=readme-ov-file#platform-support)만 지원함
+- ❌ 모든 러스트 기능을 지원하지 않을 수도 있음 (예: 스택 되감기<sup>(unwinding)</sup>)
 
 [codegen-backend-feature]: ../reference/unstable.md#codegen-backend
 
