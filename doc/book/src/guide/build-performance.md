@@ -74,113 +74,100 @@ debug = false
 
 [codegen-backend-feature]: ../reference/unstable.md#codegen-backend
 
-### Enable the experimental parallel frontend
+### 실험적 병렬 프론트엔드 활성화하기
 
-Recommendation: Add to your `.cargo/config.toml`:
+권장 사항: `.cargo/config.toml`에 다음 내용을 추가해 주세요:
 
 ```toml
 [build]
 rustflags = "-Zthreads=8"
 ```
 
-This [`rustflags`][build.rustflags] will enable the [parallel frontend][parallel-frontend-blog] of the Rust compiler, and tell it to use `n` threads. The value of `n` should be chosen according to the number of cores available on your system, although there are diminishing returns. We recommend using at most `8` threads.
+이 [`rustflags`][build.rustflags] 필드는 러스트 컴파일러의 [병렬 프론트엔드<sup>(parallel frontend)</sup>][parallel-frontend-blog]를 활성화하고, 러스트 컴파일러가 `n`개의 스레드를 사용하도록 만듭니다. 스레드 수가 증가할수록 성능 향상 폭은 줄어들지만, 기본적으로 `n`의 값은 시스템에서 가용 가능한 코어의 수에 따라 결정됩니다. 최대 `8`개의 스레드를 사용하는 것을 권장합니다.
 
-Trade-offs:
-- ✅ Faster build times (both `cargo check` and `cargo build`)
-- ❌ **Requires using nightly Rust and an [unstable Rust feature][parallel-frontend-issue]**
+따라오는 장단점:
+- ✅ 더 짧은 빌드 시간 (both `cargo check` and `cargo build`)
+- ❌ **나이틀리 버전의 러스트와 [안정적이지 않은 카고 기능][codegen-backend-feature]이 요구됨**
 
 [parallel-frontend-blog]: https://blog.rust-lang.org/2023/11/09/parallel-rustc/
 [parallel-frontend-issue]: https://github.com/rust-lang/rust/issues/113349
 [build.rustflags]: ../reference/config.md#buildrustflags
 
-### Use an alternative linker
+### 대안적인 링커 사용하기
 
-Consider: installing and configuring an alternative linker, like [LLD](https://lld.llvm.org/), [mold](https://github.com/rui314/mold) or [wild](https://github.com/davidlattimore/wild). For example, to configure mold on Linux, you can add to your `.cargo/config.toml`:
+고려해 볼 만한 사항: 대안적인 링커<sup>(linker)</sup>를 설치하고 설정하기. 대안적인 링커의 예시로는 [LLD](https://lld.llvm.org/), [mold](https://github.com/rui314/mold), [wild](https://github.com/davidlattimore/wild) 등이 있음. 예를 들어 mold를 리눅스 환경에 설치한다면, `.cargo/config.toml`에 다음을 추가할 수도 있습니다:
 
 ```toml
 [target.'cfg(target_os = "linux")']
-# mold, if you have GCC 12+
+# GCC 12 버전 이상이 설치되어 있을 경우의 mold 설정
 rustflags = ["-C", "link-arg=-fuse-ld=mold"]
 
-# mold, otherwise
+# 그 외의 경우의 mold 설정
 linker = "clang"
 rustflags = ["-C", "link-arg=-fuse-ld=/path/to/mold"]
 ```
 
-While dependencies may be built in parallel, linking all of your dependencies happens at once at the end of your build, which can make linking dominate your build times, especially for incremental rebuilds. Often, the linker Rust uses is already fairly fast and the gains from switching may not be worth it, but it is not always the case. For example, Linux targets besides `x86_64-unknown-linux-gnu` still use the Linux system linker which is quite slow (see [rust#39915](https://github.com/rust-lang/rust/issues/39915) for more details).
+의존성들이 병렬적으로 빌드될 수 있지만, 의존성을 모두 링크하는 작업은 빌드가 끝났을 때 한 번 일어납니다. 그렇기 때문에 링크 작업이 빌드 시간의 대부분을 차지할 수도 있습니다. 이는 특히 증분 재빌드<sup>(incremental rebuilds)</sup>에서 두드러지는 현상입니다. 보통 러스트가 사용하는 링커는 이미 상당히 빠르기 때문에, 대안적인 링커를 사용하면서 얻는 이점이 항상 많이 존재하는 것은 아닙니다. 하지만 모든 경우가 그렇지는 않습니다. 예를 들어 `x86_64-unknown-linux-gnu`를 제외한 나머지 리눅스 타겟은 여전히 상당히 느린 리눅스 시스템 링커를 사용합니다. (더 자세한 내용은 [rust#39915](https://github.com/rust-lang/rust/issues/39915)를 참고해 주세요.)
 
-Trade-offs:
-- ✅ Faster link times
-- ❌ Might not support all use-cases, in particular if you depend on C or C++ dependencies
+따라오는 장단점:
+- ✅ 더 짧은 링크 시간
+- ❌ 모든 사용 사례를 지원하지 않을 수도 있음. 특히 C나 C++ 의존성을 사용하는 경우가 해당함.
 
-### Resolve features for the whole workspace
+### 전체 워크스페이스에 대한 기능 리졸브하기
 
-Consider: adding to your project's `.cargo/config.toml`
+고려해 볼 만한 사항: 프로젝트의 `.cargo/config.toml`에 다음 내용을 추가해 주세요:
 
 ```toml
 [resolver]
 feature-unification = "workspace"
 ```
 
-When invoking `cargo`,
-[features get activated][resolver-features] based on which workspace members you have selected.
-However, when contributing to an application,
-you may need to build and test various packages within the application,
-which can cause extraneous rebuilds because different sets of features may be activated for common dependencies.
-With [`feature-unification`][feature-unification],
-you can reuse more dependency builds by ensuring the same set of dependency features are activated,
-independent of which package you are currently building and testing.
+`cargo`를 호출할 때, 선택한 워크스페이스 멤버에 따라 [특정 기능<sup>(feature)</sup>이 활성화 됩니다][resolver-features]. 하지만 애플리케이션 개발에 기여하는 과정에서는 애플리케이션 내의 여러 패키지를 빌드하고 테스트해야 할 수도 있습니다. [`feature-unification`][feature-unification]를 통해 현재 빌드하고 테스트하는 패키지와 관계 없이 동일한 의존성 기능을 활성화함으로써 기존 의존성 빌드 결과를 더 많이 재사용할 수 있습니다.
 
-Trade-offs:
-- ✅ Fewer rebuilds when building different packages in a workspace
-- ❌ **Requires using nightly Rust and an [unstable Cargo feature][feature-unification]**
-- ❌ A package activating a feature can mask bugs in other packages that should activate it but don't
-- ❌ If the feature unification from `--workspace` doesn't work for you, then this won't either
+따라오는 장단점:
+- ✅ 워크스페이스 내에서 서로 다른 패키지를 빌드할 때 재빌드 횟수가 줄어듬
+- ❌ **나이틀리 버전의 러스트와 [안정적이지 않은 카고 기능][codegen-backend-feature]이 요구됨**
+- ❌ 특정 기능을 활성화한 패키지는 해당 기능을 활성화해야 하지만 활성화하지 않은 다른 패키지의 버그가 가려질 수도 있음
+- ❌ `--workspace`를 통한 기능 통합이 적합하지 않은 경우 이 방식 역시 적합하지 않음
 
 [resolver-features]: ../reference/resolver.md#features
 [feature-unification]: ../reference/unstable.md#feature-unification
 
-## Reducing built code
+## 빌드되는 코드 줄이기
 
-### Removing unused dependencies
+### 사용하지 않는 의존성 지우기
 
-The [`cargo::unused_dependencies`](../reference/lints.md#unused_dependencies) will identify most unused dependencies with few false positives.
+[`cargo::unused_dependencies`](../reference/lints.md#unused_dependencies) 는 대부분의 사용하지 않는 의존성을 적은 오탐<sup>(false positive)</sup>으로 식별합니다.
 
-For everything else, periodically review hidden [`cargo::unused_dependencies`] results:
+그 외의 경우에는, 숨겨진 [`cargo::unused_dependencies`] 검사 결과를 주기적으로 검토해 주세요:
 ```console
 $ CARGO_LOG=cargo::diagnostics::rules::unused_dependencies=debug cargo check --workspace --all-targets
 ```
-This will show potential unused dependencies for
-- registry and git dependencies
-- when your [`package.rust-version`] is too old to use `[lints.cargo]`
-- when your dependency *might* be used to constrain a version on a transitive dependency (instead use `[target."cfg(false)".dependencies]`)
-- when your dependency *might* be used to activate features on a transitive dependency
+이 명령어는 다음과 같은 경우에 사용하지 않을 가능성이 있는 의존성을 표시합니다:
+- 레지스트리 및 깃 의존성
+- [`package.rust-version`]가 너무 오래되어 `[lints.cargo]`를 사용할 수 없는 경우
+- 의존성이 전이 의존성<sup>(transitive dependency)</sup>의 버전을 제한하는데 사용되고 있을 *가능성이 있는* 경우 (대신 `[target."cfg(false)".dependencies]`를 사용해 보세요.)
+- 의존성이 전이 의존성의 기능을 활성화하는데 사용되고 있을 *가능성이 있는* 경우
 - your `[dev-dependencies]` as there is not a way yet to ensure all consumers of these are built
+- `[dev-dependencies]`에 선언된 의존성. 의존성을 사용하는 모든 대상이 빌드되는지 보장할 방법이 없기 때문에 표시됩니다. <sup>(예: 문서 주석에는 사용되지만 실제 코드에 사용되지 않는 의존성을 사용되지 않는다고 린트함.)</sup>
 
-When changing code,
-it can be easy to miss that a dependency is no longer used and can be removed.
+코드를 변경하다 보면 더 이상 사용되지 않아 제거할 수 있는 의존성을 놓치기 쉽습니다.
 
-Trade-offs:
-- ✅ Faster full build and link times
-- ❌ It takes effort to identify unused dependencies from among the false positives
+따라오는 장단점:
+- ✅ 더 짧은 전체 빌드 및 링크 시간
+- ❌ 오탐된 결과 중 사용되지 않는 의존성을 걸러내고 식별하는데 더 많은 노력이 필요함
 
 [`cargo::unused_dependencies`]: ../reference/lints.md#unused_dependencies
 [`package.rust-version`]: ../reference/rust-version.md
 
-### Removing unused features from dependencies
+### 의존성에서 사용하지 않는 기능 제거하기
 
-Recommendation: Periodically review unused features from dependencies for removal using third-party tools like
+권장 사항: 다음과 같은 서드파티 도구를 사용하여 주기적으로 의존성에서 사용되지 않아 제거할 수 있는 기능을 점검합니다:
 [cargo-features-manager](https://crates.io/crates/cargo-features-manager),
 [cargo-unused-features](https://crates.io/crates/cargo-unused-features).
 
-When changing code,
-it can be easy to miss that a dependency's feature is no longer used and can be removed.
-This can reduce the number of transitive dependencies being built or
-reduce the amount of code within a crate being built.
-When removing features, extra caution is needed because features
-may also be used for desired behavior or performance changes
-which may not always be obvious from compiling or testing.
+코드를 변경하다 보면 더 이상 사용되지 않아 제거할 수 있는 의존성을 놓치기 쉽습니다. 해당 서드파티 도구들을 사용함으로써 빌드되는 전이 의존성을 줄이고 빌드되는 크레이트 내 코드의 양을 줄일 수 있습니다. 기능은 원하는 동작이나 성능 변화를 위해 사용될 수 있으며, 이러한 용도가 컴파일이나 테스트만으로는 드러날 수 있지 않을 수 있으므로 기능을 제거할 때는 각별한 주의가 필요합니다.
 
-Trade-offs:
-- ✅ Faster full build and link times
-- ❌ May incorrectly flag features as unused
+따라오는 장단점:
+- ✅ 더 짧은 전체 빌드 및 링크 시간
+- ❌ 실제로 사용하는 기능을 부정확하게 사용하지 않는다고 플래깅<sup>(flagging)</sup>할 수 있음
