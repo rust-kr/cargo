@@ -1,29 +1,27 @@
-# The Manifest Format
+# 매니페스트 형식
 
-The `Cargo.toml` file for each package is called its *manifest*. It is written
-in the [TOML] format. It contains metadata that is needed to compile the package. Checkout
-the `cargo locate-project` section for more detail on how cargo finds the manifest file.
+각 패키지에 있는 `Cargo.toml` 파일은 *매니페스트* 파일이라고 부릅니다. 이 파일은 [TOML] 형식으로 작성됩니다. 매니페스트 파일은 패키지를 컴파일하는데 필요한 메타데이터를 포함합니다. 카고가 어떻게 매니페스트 파일을 찾는지에 대한 더 자세한 내용은 `cargo locate-project` 섹션을 참고해 주세요.
 
-Every manifest file consists of the following sections:
+모든 매니페스트 파일은 다음 영역들을 가지고 있습니다:
 
-* [`cargo-features`](unstable.md) --- Unstable, nightly-only features.
-* [`[package]`](#the-package-section) --- Defines a package.
-  * [`name`](#the-name-field) --- The name of the package.
-  * [`version`](#the-version-field) --- The version of the package.
-  * [`authors`](#the-authors-field) --- The authors of the package (deprecated).
-  * [`edition`](#the-edition-field) --- The Rust edition.
-  * [`rust-version`](rust-version.md) --- The minimal supported Rust version.
-  * [`description`](#the-description-field) --- A description of the package.
-  * [`documentation`](#the-documentation-field) --- URL of the package documentation.
-  * [`readme`](#the-readme-field) --- Path to the package's README file.
-  * [`homepage`](#the-homepage-field) --- URL of the package homepage.
-  * [`repository`](#the-repository-field) --- URL of the package source repository.
-  * [`license`](#the-license-and-license-file-fields) --- The package license.
-  * [`license-file`](#the-license-and-license-file-fields) --- Path to the text of the license.
-  * [`keywords`](#the-keywords-field) --- Keywords for the package.
-  * [`categories`](#the-categories-field) --- Categories of the package.
-  * [`workspace`](#the-workspace-field) --- Path to the workspace for the package.
-  * [`build`](#the-build-field) --- Path to the package build script.
+* [`cargo-features`](unstable.md) --- 불안정함, 나이틀리에서만 사용할 수 있는 기능.
+* [`[package]`](#the-package-section) --- 패키지를 정의함.
+  * [`name`](#the-name-field) --- 패키지의 이름.
+  * [`version`](#the-version-field) --- 패키지의 버전/
+  * [`authors`](#the-authors-field) --- 패키지의 제작자들 (구식<sup>(deprecated)</sup>인 항목).
+  * [`edition`](#the-edition-field) --- 러스트 에디션<sup>(edition)</sup>.
+  * [`rust-version`](rust-version.md) --- 지원되는 최소 러스트 버전.
+  * [`description`](#the-description-field) --- 패키지의 설명.
+  * [`documentation`](#the-documentation-field) --- 패키지 문서의 URL.
+  * [`readme`](#the-readme-field) --- 패키지 README 파일의 경로.
+  * [`homepage`](#the-homepage-field) --- 패키지 홈페이지의 URL.
+  * [`repository`](#the-repository-field) --- 소스 저장소의 URK.
+  * [`license`](#the-license-and-license-file-fields) --- 패키지 라이선스.
+  * [`license-file`](#the-license-and-license-file-fields) --- 라이선스 텍스트 파일의 경로.
+  * [`keywords`](#the-keywords-field) --- 패키지의 키워드 목록.
+  * [`categories`](#the-categories-field) --- 패키지의 카테고리 목록.
+  * [`workspace`](#the-workspace-field) --- 패키지의 워크스페이스의 경로.
+  * [`build`](#the-build-field) --- 패키지 빌드 스크립트의 경로.
   * [`links`](#the-links-field) --- Name of the native library the package links with.
   * [`exclude`](#the-exclude-and-include-fields) --- Files to exclude when publishing.
   * [`include`](#the-exclude-and-include-fields) --- Files to include when publishing.
