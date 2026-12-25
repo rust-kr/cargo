@@ -54,64 +54,48 @@
 * [`[profile]`](profiles.md) --- 컴파일러 설정과 최적화.
 * [`[workspace]`](workspaces.md) --- 작업공간 정의.
 
-## The `[package]` section
+## `[package]` 영역
 
-The first section in a `Cargo.toml` is `[package]`.
+`Cargo.toml`의 첫번째 영역은 `[package]`입니다.
 
 ```toml
 [package]
-name = "hello_world" # the name of the package
-version = "0.1.0"    # the current version, obeying semver
+name = "hello_world" # 패키지의 이름
+version = "0.1.0"    # 현재 버전. 유의적 버전을 따름.
 ```
 
-The only field required by Cargo is [`name`](#the-name-field). If publishing to
-a registry, the registry may require additional fields. See the notes below and
-[the publishing chapter][publishing] for requirements for publishing to
-[crates.io].
+Cargo가 필수사항으로 요구하는 유일한 필드는 [`name`](#the-name-field)입니다. 레지스트리에 배포할 경우, 레지스트리가 필드를 추가로 요구할 수도 있습니다. [crates.io]에 배포할 때 필요한 요구사항에 대해 더 알아보려면 아래 노트와 [배포 챕터][publishing]를 확인해 보세요.
 
-### The `name` field
+### `name` 필드
 
-The package name is an identifier used to refer to the package. It is used
-when listed as a dependency in another package, and as the default name of
-inferred lib and bin targets.
+패키지 이름은 패키지를 참조하는데 사용되는 식별자입니다. 이 식별자는 다른 패키지에서 의존성으로 지정됐을 때 사용되며, 추론되는 라이브러리 및 바이너리 타겟의 기본 이름으로도 사용됩니다.
 
-The name must use only [alphanumeric] characters or `-` or `_`, and cannot be empty.
+이 이름은 반드시 [영숫자<sup>alphanumeric</sup>] 문자, `-` 혹은 `_`만 사용할 수 있으며 해당 항목은 비어있을 수 없습니다.
 
-Note that [`cargo new`] and [`cargo init`] impose some additional restrictions on
-the package name, such as enforcing that it is a valid Rust identifier and not
-a keyword. [crates.io] imposes even more restrictions, such as:
+예를 들어 유효한 러스트 식별자이고 키워드가 아닌 것 등, [`cargo new`]와 [`cargo init`] 명령어가 패키지 이름에 몇 가지 추가적인 제한사항을 적용한다는 점을 유의해 주세요.
 
-- Only ASCII characters are allowed.
-- Do not use reserved names.
-- Do not use special Windows names such as "nul".
-- Use a maximum of 64 characters of length.
+- 오직 아스키<sup>(ASCII)</sup> 문자만 사용할 수 있습니다.
+- 예약어를 사용할 수 없습니다.
+- `nul` 과 같은 윈도우 특수 이름을 사용할 수 없습니다.
+- 최대 64개의 글자까지만 사용할 수 있습니다.
 
 [alphanumeric]: ../../std/primitive.char.html#method.is_alphanumeric
 
-### The `version` field
+### `version` 필드
 
-The `version` field is formatted according to the [SemVer] specification:
+`version` 필드는 [유의적 버전][SemVer] 명세 형식에 따라 작성됩니다.
 
-Versions must have three numeric parts,
-the major version, the minor version, and the patch version.
+버전 필드는 반드시 세 숫자 부분으로 구성되어야 합니다. 이에는 주 버전<sup>(major version)</sup>, 부 버전<sup>(minor version)</sup>, 패치 버전<sup>(patch version)</sup>이 포함됩니다.
 
-A pre-release part can be added after a dash such as `1.0.0-alpha`.
-The pre-release part may be separated with periods to distinguish separate
-components. Numeric components will use numeric comparison while
-everything else will be compared lexicographically.
-For example, `1.0.0-alpha.11` is higher than `1.0.0-alpha.4`.
+사전 릴리즈<sup>(pre-release)</sup> 부분은 `1.0.0-alpha`와 같이 대시 뒤에 추가될 수 있습니다. 사전 릴리즈 부분은 마침표(`.`)를 사용하여 여러 구성 요소로 구분될 수도 있습니다. 숫자로 이루어진 요소들은 숫자 비교를 사용하며, 그 외의 구성 요소들은 사전식 순서<sup>(lexicographic order)</sup>로 비교합니다. 예를 들어서, `1.0.0-alpha.11`는 `1.0.0-alpha.4`보다 높은 버전입니다.
 
-A metadata part can be added after a plus, such as `1.0.0+21AF26D3`.
-This is for informational purposes only and is generally ignored by Cargo.
+메타데이터 부분은 `1.0.0+21AF26D3`와 같이 더하기 기호(`+`) 뒤에 추가될 수 있습니다. 이 부분은 정보 제공을 위한 용도로만 사용되고 일반적으로 카고는 이 부분을 무시합니다.
 
-Cargo bakes in the concept of [Semantic Versioning](https://semver.org/),
-so versions are considered [compatible](semver.md) if their left-most non-zero major/minor/patch component is the same.
-See the [Resolver] chapter for more information on how Cargo uses versions to
-resolve dependencies.
+카고는 [유의적 버전](https://semver.org/)의 개념을 내장하고 있으므로, 주 버전, 부 버전, 패치 버전 중 가장 왼쪽에 있는 0이 아닌 구성요소가 동일할 경우 버전이 호환되는 것으로 간주합니다. 카고가 어떻게 버전을 사용하여 종속성을 해결하는지에 대한 더 자세한 내용은 [버전 해결 프로그램][Resolver] 챕터를 참고해 주세요.
 
-This field is optional and defaults to `0.0.0`.  The field is required for publishing packages.
+이 필드는 선택사항이며 기본값으로 `0.0.0`을 사용합니다. 이 필드는 패키지를 배포할 경우 필수사항입니다.
 
-> **MSRV:** Before 1.75, this field was required
+> **최소 지원 러스트 버전:** 러스트 버전 1.75 이전에는 이 필드가 필수항목이었습니다.
 
 [SemVer]: https://semver.org
 [Resolver]: resolver.md

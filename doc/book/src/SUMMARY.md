@@ -27,7 +27,7 @@
     * [의존성 지정하기](reference/specifying-dependencies.md)
         * [의존성 오버라이드하기](reference/overriding-dependencies.md)
         * [소스 교체하기](reference/source-replacement.md)
-        * [의존성 해결](reference/resolver.md)
+        * [의존성 해결<sup>(resolution)</sup>](reference/resolver.md)
     * [기능](reference/features.md)
         * [기능의 예시](reference/features-examples.md)
     * [프로필](reference/profiles.md)
