@@ -20,39 +20,39 @@
   * [`license-file`](#the-license-and-license-file-fields) --- 라이선스 텍스트 파일의 경로.
   * [`keywords`](#the-keywords-field) --- 패키지의 키워드 목록.
   * [`categories`](#the-categories-field) --- 패키지의 카테고리 목록.
-  * [`workspace`](#the-workspace-field) --- 패키지의 워크스페이스의 경로.
+  * [`workspace`](#the-workspace-field) --- 패키지의 작업공간의 경로.
   * [`build`](#the-build-field) --- 패키지 빌드 스크립트의 경로.
-  * [`links`](#the-links-field) --- Name of the native library the package links with.
-  * [`exclude`](#the-exclude-and-include-fields) --- Files to exclude when publishing.
-  * [`include`](#the-exclude-and-include-fields) --- Files to include when publishing.
-  * [`publish`](#the-publish-field) --- Can be used to prevent publishing the package.
-  * [`metadata`](#the-metadata-table) --- Extra settings for external tools.
-  * [`default-run`](#the-default-run-field) --- The default binary to run by [`cargo run`].
-  * [`autolib`](cargo-targets.md#target-auto-discovery) --- Disables library auto discovery.
-  * [`autobins`](cargo-targets.md#target-auto-discovery) --- Disables binary auto discovery.
-  * [`autoexamples`](cargo-targets.md#target-auto-discovery) --- Disables example auto discovery.
-  * [`autotests`](cargo-targets.md#target-auto-discovery) --- Disables test auto discovery.
-  * [`autobenches`](cargo-targets.md#target-auto-discovery) --- Disables bench auto discovery.
-  * [`resolver`](resolver.md#resolver-versions) --- Sets the dependency resolver to use.
-* Target tables: (see [configuration](cargo-targets.md#configuring-a-target) for settings)
-  * [`[lib]`](cargo-targets.md#library) --- Library target settings.
-  * [`[[bin]]`](cargo-targets.md#binaries) --- Binary target settings.
-  * [`[[example]]`](cargo-targets.md#examples) --- Example target settings.
-  * [`[[test]]`](cargo-targets.md#tests) --- Test target settings.
-  * [`[[bench]]`](cargo-targets.md#benchmarks) --- Benchmark target settings.
-* Dependency tables:
-  * [`[dependencies]`](specifying-dependencies.md) --- Package library dependencies.
-  * [`[dev-dependencies]`](specifying-dependencies.md#development-dependencies) --- Dependencies for examples, tests, and benchmarks.
-  * [`[build-dependencies]`](specifying-dependencies.md#build-dependencies) --- Dependencies for build scripts.
-  * [`[target]`](specifying-dependencies.md#platform-specific-dependencies) --- Platform-specific dependencies.
-* [`[badges]`](#the-badges-section) --- Badges to display on a registry.
-* [`[features]`](features.md) --- Conditional compilation features.
-* [`[lints]`](#the-lints-section) --- Configure linters for this package.
-* [`[hints]`](#the-hints-section) --- Provide hints for compiling this package.
-* [`[patch]`](overriding-dependencies.md#the-patch-section) --- Override dependencies.
-* [`[replace]`](overriding-dependencies.md#the-replace-section) --- Override dependencies (deprecated).
-* [`[profile]`](profiles.md) --- Compiler settings and optimizations.
-* [`[workspace]`](workspaces.md) --- The workspace definition.
+  * [`links`](#the-links-field) --- 패키지가 링크하는 네이티브 라이브러리의 이름.
+  * [`exclude`](#the-exclude-and-include-fields) --- 배포 시 제외되는 파일 목록.
+  * [`include`](#the-exclude-and-include-fields) --- 배포시 포함하는 파일 목록.
+  * [`publish`](#the-publish-field) --- 패키지의 배포를 제한하는데 사용될 수 있음.
+  * [`metadata`](#the-metadata-table) --- 외부 도구를 위한 추가 설정.
+  * [`default-run`](#the-default-run-field) --- [`cargo run`]가 실행하는 기본 바이너리 파일.
+  * [`autolib`](cargo-targets.md#target-auto-discovery) --- 라이브러리 자동 탐색을 비활성화함.
+  * [`autobins`](cargo-targets.md#target-auto-discovery) --- 바이너리 자동 탐색을 비활성화함.
+  * [`autoexamples`](cargo-targets.md#target-auto-discovery) --- 예제 자동 탐색을 비활성화함.
+  * [`autotests`](cargo-targets.md#target-auto-discovery) --- 테스트 자동 탐색을 비활성화함.
+  * [`autobenches`](cargo-targets.md#target-auto-discovery) --- 벤치마크 자동 탐색을 비활성화함.
+  * [`resolver`](resolver.md#resolver-versions) --- 사용할 의존성 해결 프로그램을 지정함. 
+* 타겟 표: (설정에 대한 부분은 [설정](cargo-targets.md#configuring-a-target) 섹션을 참고해 주세요)
+  * [`[lib]`](cargo-targets.md#library) --- 라이브러리 타겟 설정.
+  * [`[[bin]]`](cargo-targets.md#binaries) --- 바이너리 타겟 설정.
+  * [`[[example]]`](cargo-targets.md#examples) --- 예제 타겟 설정.
+  * [`[[test]]`](cargo-targets.md#tests) --- 테스트 타겟 설정.
+  * [`[[bench]]`](cargo-targets.md#benchmarks) --- 벤치마크 타겟 설정.
+* 의존성 표:
+  * [`[dependencies]`](specifying-dependencies.md) --- 패키지 라이브러리 의존성 목록.
+  * [`[dev-dependencies]`](specifying-dependencies.md#development-dependencies) --- 예제, 테스트, 벤치마크에 사용되는 의존성 목록.
+  * [`[build-dependencies]`](specifying-dependencies.md#build-dependencies) --- 빌드 스크립트에 사용되는 의존성 목록.
+  * [`[target]`](specifying-dependencies.md#platform-specific-dependencies) --- 플랫폼에 특정한 의존성 목록.
+* [`[badges]`](#the-badges-section) --- 레지스트리에 표시할 뱃지.
+* [`[features]`](features.md) --- 조건부 컴파일 기능.
+* [`[lints]`](#the-lints-section) --- 현재 패키지의 컴파일에 사용하는 린터를 설정함.
+* [`[hints]`](#the-hints-section) --- 패키지 컴파일을 위한 힌트를 제공함.
+* [`[patch]`](overriding-dependencies.md#the-patch-section) --- 의존성 오버라이드함.
+* [`[replace]`](overriding-dependencies.md#the-replace-section) --- 의존성을 오버리이드함. (사용 중단됨).
+* [`[profile]`](profiles.md) --- 컴파일러 설정과 최적화.
+* [`[workspace]`](workspaces.md) --- 작업공간 정의.
 
 ## The `[package]` section
 

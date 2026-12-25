@@ -13,9 +13,9 @@
 time = "0.1.12"
 ```
 
-여기서 사용되는 버전 문자열은 [SemVer] 버전 요구 사항입니다. 여기서 사용할 수 있는 옵션에 대해 [의존성 지정하기](../reference/specifying-dependencies.md) 섹션에서 더 자세히 읽어 볼 수 있습니다.
+여기서 사용되는 버전 문자열은 [유의적 버전<sup>(SemVer)</sup>][유의적 버전] 요구 사항입니다. 여기서 사용할 수 있는 옵션에 대해 [의존성 지정하기](../reference/specifying-dependencies.md) 섹션에서 더 자세히 읽어 볼 수 있습니다.
 
-[SemVer]: https://semver.org
+[유의적 버전]: https://semver.org
 
 `regex` 크레이트도 의존성으로 추가하려는 경우, 목록에 있는 모든 크레이트마다 `[dependencies]`를 추가할 필요가 없습니다. 다음 예제는 `time`과 `regex` 크레이트를 의존성으로 추가한 `Cargo.toml` 파일 전체의 모습입니다:
 

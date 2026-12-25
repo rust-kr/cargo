@@ -96,7 +96,7 @@ $ cargo publish
 
 ## 기존 크레이트의 새 버전 배포하기
 
-새 버전을 릴리즈하기 위해 `Cargo.toml`에 명시된 [`version` 값](manifest.md#the-version-field)을 변경해 주세요. 이때 [SemVer 규칙](semver.md)이 적용된다는 점을 명심해 주세요. SemVer 규칙은 어떤 버전 호환되는 버전인지에 대한 가이드라인을 제공합니다. 그다음 위에서 설명한 대로 새로운 버전을 배포하기 위해 [`cargo publish`]를 실행해 주세요.
+새 버전을 릴리즈하기 위해 `Cargo.toml`에 명시된 [`version` 값](manifest.md#the-version-field)을 변경해 주세요. 이때 [유의적 버전 규칙](semver.md)이 적용된다는 점을 명심해 주세요. 유의적 버전 규칙은 어떤 버전 호환되는 버전인지에 대한 가이드라인을 제공합니다. 그다음 위에서 설명한 대로 새로운 버전을 배포하기 위해 [`cargo publish`]를 실행해 주세요.
 
 > [!TIP]
 > 전체 릴리즈 과정에 대해 생각해 보고 자동화할 수 있는 부분을 자동화해 보세요.
